@@ -237,6 +237,7 @@ svg.i{width:1em;height:1em;flex:none;vertical-align:-.12em}
 .ges.ur svg{transform:rotate(45deg)}.ges.dr svg{transform:rotate(135deg)}.ges.dl svg{transform:rotate(-135deg)}.ges.ul svg{transform:rotate(-45deg)}
 .ges.left,.ges.right{background:var(--acc)}
 .tk .ok{width:18px;height:18px;color:var(--mint);flex:none}
+@media (orientation:portrait) and (max-height:720px){.card.tkcard{gap:7px;padding:16px 16px 18px}.tklist{gap:6px}.tk{padding:4px 8px}.ges{width:32px;height:32px;border-radius:10px}.ges svg{width:20px;height:20px}.tk .tn b{font-size:15px}.tkcard p{font-size:13px}}
 .tk .new{font-size:11px;font-weight:900;color:var(--ink);background:var(--sun);border-radius:999px;padding:2px 6px}
 @media (max-height:520px){
   .card:not(.narrow){width:min(640px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;row-gap:10px;align-items:center;padding:16px 18px}
@@ -302,7 +303,7 @@ svg.i{width:1em;height:1em;flex:none;vertical-align:-.12em}
 
 <div id="mTricks" class="modal hidden"><div class="card narrow tkcard">
   <h3>Tricks</h3>
-  <p>Swipe as you jump to do a trick. A tap or swipe in the air also jumps you higher.</p>
+  <p>Swipe as you jump to do a trick. A tap or swipe in the air also jumps you higher. Swipe straight down for a plain jump.</p>
   <div class="tklist" id="tkList"></div>
   <p class="note">After a 180 you ride backwards — tricks done that way are Fakie tricks (+50% points). Land too soon and it's sketchy (half points). Land each new trick for +50 coins.</p>
   <button class="btn g" id="bTricksOk">Got it</button>
@@ -737,8 +738,9 @@ const WORLD_UI = [
 
 /* ================= tricks ================= */
 // What each gesture does in the air. 'tap' = a second tap while airborne.
-// Board tricks (diagonal swipes) and body spins (left/right swipes; keep holding to turn a 180 into a 360).
+// Nollie (straight up), board tricks (diagonal swipes) and body spins (left/right swipes; keep holding to turn a 180 into a 360).
 const TRICKS = {
+  nollie: { name: 'Nollie', dur: 0.34, pts: 100, col: '#7affc4' },
   kickflip: { name: 'Kickflip', dur: 0.36, pts: 150, col: '#ffd23f' },
   heelflip: { name: 'Heelflip', dur: 0.36, pts: 150, col: '#ff9f43' },
   tre: { name: '360 Flip', dur: 0.5, pts: 300, col: '#ff8ae0' },
@@ -746,20 +748,20 @@ const TRICKS = {
   s180: { name: '180', pts: 150, col: '#a6ff7a' },
   s360: { name: '360', pts: 400, col: '#c2a3ff' },
 };
-const GESTURE = { ur: 'kickflip', dr: 'heelflip', dl: 'tre', ul: 'shove', left: 'spinL', right: 'spinR' };
+const GESTURE = { up: 'nollie', ur: 'kickflip', dr: 'heelflip', dl: 'tre', ul: 'shove', left: 'spinL', right: 'spinR' };
 const MOVES = [
-  { g: 'ur', key: 'kickflip' }, { g: 'dr', key: 'heelflip' }, { g: 'dl', key: 'tre' }, { g: 'ul', key: 'shove' },
+  { g: 'up', key: 'nollie' }, { g: 'ur', key: 'kickflip' }, { g: 'dr', key: 'heelflip' }, { g: 'dl', key: 'tre' }, { g: 'ul', key: 'shove' },
   { g: 'left', key: 's180', name: 'Spin left', sub: '180 · hold for 360' },
   { g: 'right', key: 's180', name: 'Spin right', sub: '180 · hold for 360' },
 ];
 const SPIN_RATE = Math.PI / 0.3; // a 180 takes 0.3 s, a 360 0.6 s (a higher jump gives ~0.75 s of air)
 const FAKIE_BONUS = 1.5;
-// which way did the finger go? straight up/down = no trick (just the jump)
+// which way did the finger go? straight up = nollie, straight down = no trick (just the jump)
 function classify(dx, dy) {
   const th = (Math.atan2(-dy, dx) * 180) / Math.PI, a = Math.abs(th);
   if (a <= 25) return 'right';
   if (a >= 155) return 'left';
-  if (a >= 75 && a <= 105) return null;
+  if (a >= 75 && a <= 105) return th > 0 ? 'up' : null;
   if (th > 0) return th < 90 ? 'ur' : 'ul';
   return th > -90 ? 'dr' : 'dl';
 }
@@ -2211,7 +2213,8 @@ function pose(p) {
       if (T.id === 'spin') { P.crouch = 0.45; P.arm = 1; }
       else {
         const u = clamp(T.t / T.dur, 0, 1), sw = Math.sin(u * Math.PI);
-        if (T.id === 'kickflip' || T.id === 'heelflip') { P.flip = u * TAU; P.feetUp = 7 * sw; P.crouch = 0.55; }
+        if (T.id === 'nollie') { P.rot = 0.55 * Math.sin(u * Math.PI) * (1 - 0.35 * u); P.lean = 3 * sw; P.feetUp = 4 * sw; P.crouch = 0.5; } // pops off the nose: tail up, rider over the front
+        else if (T.id === 'kickflip' || T.id === 'heelflip') { P.flip = u * TAU; P.feetUp = 7 * sw; P.crouch = 0.55; }
         else if (T.id === 'shove') { P.spin = u * Math.PI; P.feetUp = 6 * sw; P.crouch = 0.5; }
         else if (T.id === 'tre') { P.spin = u * TAU; P.flip = u * TAU; P.feetUp = 9 * sw; P.crouch = 0.6; }
       }
@@ -2317,6 +2320,7 @@ function gestureSwipe(dir) {
   if (!pend) return;
   const k = pend.kind, id = pend.id; pend = null;
   if (!dir) return; // straight up/down: just the jump
+  if (k === 'late' && dir === 'up') return; // a nollie needs a pop: just before landing, an up-swipe stays a queued jump
   if (k === 'late') S.p.buffer = 0; // a swipe means "trick", not "jump again when I land"
   const t = GESTURE[dir];
   if (t === 'spinL' || t === 'spinR') S.spinHold = id; // still holding when the 180 lands = keep turning to a 360
@@ -2701,9 +2705,9 @@ function wire() {
   ['touchend', 'click', 'keydown'].forEach((ev) => window.addEventListener(ev, () => Sound.ensure(), { passive: true }));
   window.addEventListener('keyup', () => releaseHold('k'));
   window.addEventListener('keydown', (e) => {
-    // desktop testing: Space = tap, arrows = spins (hold for 360), E/C/Z/Q = up-right/down-right/down-left/up-left
-    const keys = { ArrowLeft: 'left', ArrowRight: 'right', KeyE: 'ur', KeyC: 'dr', KeyZ: 'dl', KeyQ: 'ul', Numpad9: 'ur', Numpad3: 'dr', Numpad1: 'dl', Numpad7: 'ul' };
-    if ((e.code === 'Space' || e.code === 'KeyW' || keys[e.code]) && !e.repeat && (S.mode === 'play' || S.mode === 'ready')) { e.preventDefault(); if (keys[e.code]) onSwipe(keys[e.code], true); else onTap(); }
+    // desktop testing: Space = tap, ↑/W = nollie, ←/→ = spins (hold for 360), E/C/Z/Q = up-right/down-right/down-left/up-left
+    const keys = { ArrowUp: 'up', KeyW: 'up', Numpad8: 'up', ArrowLeft: 'left', ArrowRight: 'right', KeyE: 'ur', KeyC: 'dr', KeyZ: 'dl', KeyQ: 'ul', Numpad9: 'ur', Numpad3: 'dr', Numpad1: 'dl', Numpad7: 'ul' };
+    if ((e.code === 'Space' || keys[e.code]) && !e.repeat && (S.mode === 'play' || S.mode === 'ready')) { e.preventDefault(); if (keys[e.code]) onSwipe(keys[e.code], true); else onTap(); }
     if (e.code === 'Escape' || e.code === 'KeyP') { if (S.mode === 'paused') { hideModals(); S.mode = S.paused; } else pause(); }
   });
   document.addEventListener('visibilitychange', () => {
