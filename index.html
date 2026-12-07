@@ -1423,7 +1423,7 @@ function rig(onDeck, P, S) {
   const ang = (S.slouch ?? 0.15) + cr * (S.bend ?? 0.3) + P.lean * 0.05, T = S.torso || 16;
   const shx = hx + Math.sin(ang) * T, shy = hy - Math.cos(ang) * T, A = S.arm || 8, k = A / 8, sw = S.shW ?? 4.6, ca = Math.cos(ang), sa = Math.sin(ang);
   const sb = [shx - ca * sw, shy - sa * sw + 1.6], sf = [shx + ca * sw, shy + sa * sw + 1.6];
-  let hb = [sb[0] - (4 + 10 * a) * k, sb[1] + (13 - 25 * a) * k], hf = [sf[0] + (5 + 6 * a) * k, sf[1] + (12 - 23 * a) * k];
+  let hb = [sb[0] - (4 + 10 * a) * k, sb[1] + (13 - 25 * a) * k], hf = [sf[0] + (5 + 10 * a) * k, sf[1] + (12 - 19 * a) * k];
   if (S.hands) [hb, hf] = S.hands(a, shx, shy, A, cr);
   if (P.grab) hf = [lerp(hf[0], 6, P.grab), lerp(hf[1], -12 - ly, P.grab)];
   hb = reach(sb, hb, 2 * A - 0.2); hf = reach(sf, hf, 2 * A - 0.2);
