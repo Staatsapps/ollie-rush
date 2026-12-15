@@ -3036,10 +3036,6 @@ function sheetFrame(g, R, t, sc) {
     drawSkater(g, R, B, { crouch: 0.6, rot: 0, flip: 0, arm: 1, lean: 0, push: 0, feetUp: 4, state: 'bail' }, true);
   } else { g.scale(sc, sc); drawSkater(g, R, B, P); }
   g.restore();
-  g.font = '900 24px ui-rounded, system-ui, sans-serif'; g.textAlign = 'left'; g.lineWidth = 5; g.strokeStyle = OUT; g.fillStyle = '#fff';
-  const lab = st.toUpperCase(); g.strokeText(lab, 16, 34); g.fillText(lab, 16, 34);
-  g.textAlign = 'right'; g.font = '800 16px ui-rounded, system-ui, sans-serif'; g.lineWidth = 4; const fx = st === 'idle' ? A.idle.loop : st === 'push' ? (A.cruise.pushEvery ? `push every ${A.cruise.pushEvery}s` : 'rolls') : st === 'land' ? `squash ${Math.round(A.land.squash * 100)}%` : st === 'bail' ? A.bail.face : (A[st === 'trick' ? 'trick' : st === 'grind' ? 'grind' : 'air'].fx || '');
-  if (fx && fx !== 'none') { g.strokeText(fx, 504, 32); g.fillText(fx, 504, 32); }
 }
 function pause() { if (S.mode !== 'play' && S.mode !== 'ready') return; S.paused = S.mode; S.mode = 'paused'; Sound.ride(false, false); syncSwitches(); openModal('#mPause'); }
 function syncSwitches() { $$('.sw').forEach((s) => s.classList.toggle('on', !!Save.d[s.dataset.set])); }
