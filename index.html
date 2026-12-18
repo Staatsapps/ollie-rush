@@ -201,9 +201,12 @@ svg.i{width:1em;height:1em;flex:none;vertical-align:-.12em}
 .pips{display:flex;gap:3px;flex:none}.pips i{display:block;width:13px;height:9px;border-radius:3px;background:#e2dbec}.pips i.on{background:var(--acc)}
 .rperk{background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 3px 0 #e2dbec;display:flex;flex-direction:column;gap:2px}
 .rperk b{font-size:15px;color:var(--acc)}.rperk span{font-size:13px;font-weight:700;color:var(--ink);line-height:1.3}
+.rsig{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#fff0fb,#fff);border-radius:14px;padding:6px 10px;box-shadow:0 3px 0 #f2c9e6}
+.rsig .ges{width:30px;height:30px;border-radius:9px}.rsig .ges svg{width:18px;height:18px}
+.rsig>span:last-child{display:flex;flex-direction:column;gap:1px;line-height:1.25}.rsig b{font-size:15px;color:#c2389e}.rsig small{font-size:13px;font-weight:700;color:var(--ink)}
 .rbtns{display:flex;gap:10px;margin-top:2px}.rbtns .btn{flex:1;min-height:46px;padding:10px 12px;font-size:17px}.rbtns span{flex:1.4;display:flex}.rbtns span .btn{width:100%}
 @media (orientation:landscape){.rgrid{grid-template-columns:1.05fr 1fr;align-items:start}}
-@media (orientation:landscape) and (max-height:520px){.card.rcard{padding:10px}.rright{gap:6px}#mRider .rhead h3{font-size:21px}#mRider .rblurb{font-size:12px}.rstats{gap:2px 12px}.rperk{padding:6px 10px}.rperk span{font-size:12px}.rbtns .btn{min-height:40px;font-size:15px}.rdeck{padding:2px 8px}}
+@media (orientation:landscape) and (max-height:520px){.card.rcard{padding:10px}.rright{gap:6px}#mRider .rhead h3{font-size:21px}#mRider .rblurb{font-size:12px}.rstats{gap:2px 12px}.rperk{padding:6px 10px}.rperk span{font-size:12px}.rsig{padding:4px 8px}.rsig small{font-size:12px}.rsig b{font-size:14px}.rbtns .btn{min-height:40px;font-size:15px}.rdeck{padding:2px 8px}}
 .item .btn{min-height:44px;padding:10px 12px;font-size:16px;border-radius:14px}
 .item .btn svg{width:20px;height:20px}
 .shake{animation:shake .35s}
@@ -256,6 +259,9 @@ svg.i{width:1em;height:1em;flex:none;vertical-align:-.12em}
 .ges.right svg{transform:rotate(90deg)}.ges.left svg{transform:rotate(-90deg)}
 .ges.ur svg{transform:rotate(45deg)}.ges.dr svg{transform:rotate(135deg)}.ges.dl svg{transform:rotate(-135deg)}.ges.ul svg{transform:rotate(-45deg)}
 .ges.left,.ges.right{background:var(--acc)}
+.ges.down svg{transform:rotate(180deg)}.ges.down{background:linear-gradient(135deg,#ff5fa2,#9b5cff)}
+.tk.sig{background:linear-gradient(90deg,#fff0fb,#fff);box-shadow:0 3px 0 #f2c9e6}.tk.sig .tn b{color:#c2389e;white-space:normal;line-height:1.05}
+@media (orientation:landscape) and (max-height:520px){.card.tkcard{width:min(800px,100%);padding:12px 16px 14px;gap:7px}.tkcard h3{margin:0}.tkcard p{font-size:13px;margin:0}.tklist{grid-template-columns:repeat(4,1fr);gap:6px}.tk{padding:6px 8px;gap:8px}.ges{width:34px;height:34px;border-radius:10px}.ges svg{width:20px;height:20px}.tk .tn b{font-size:15px}.tk .tn small{font-size:12px}.tkcard .btn{min-height:44px}}
 .tk .ok{width:18px;height:18px;color:var(--mint);flex:none}
 @media (orientation:portrait) and (max-height:720px){.card.tkcard{gap:7px;padding:16px 16px 18px}.tklist{gap:6px}.tk{padding:4px 8px}.ges{width:32px;height:32px;border-radius:10px}.ges svg{width:20px;height:20px}.tk .tn b{font-size:15px}.tkcard p{font-size:13px}}
 .tk .new{font-size:11px;font-weight:900;color:var(--ink);background:var(--sun);border-radius:999px;padding:2px 6px}
@@ -332,6 +338,7 @@ svg.i{width:1em;height:1em;flex:none;vertical-align:-.12em}
       <p class="rblurb" id="rBlurb"></p>
       <div class="rstats" id="rStats"></div>
       <div class="rperk"><b id="rPerkN"></b><span id="rPerkT"></span></div>
+      <div class="rsig"><span class="ges down"><svg><use href="#i-arr"/></svg></span><span><b id="rSigN"></b><small id="rSigT"></small></span></div>
       <div class="rbtns"><button class="btn w" id="bRClose">Close</button><span id="rAct"></span></div>
     </div>
   </div>
@@ -339,7 +346,7 @@ svg.i{width:1em;height:1em;flex:none;vertical-align:-.12em}
 
 <div id="mTricks" class="modal hidden"><div class="card narrow tkcard">
   <h3>Tricks</h3>
-  <p>Swipe as you jump to do a trick. A tap or swipe in the air also jumps you higher. Swipe straight down for a plain jump.</p>
+  <p>Swipe as you jump to do a trick. A tap or swipe in the air also jumps you higher. Swipe straight down for your rider's own signature trick.</p>
   <div class="tklist" id="tkList"></div>
   <p class="note">After a 180 you ride backwards — tricks done that way are Fakie tricks (+50% points). Land too soon and it's sketchy (half points). Land each new trick for +50 coins.</p>
   <button class="btn g" id="bTricksOk">Got it</button>
@@ -718,7 +725,7 @@ if (typeof module !== 'undefined') module.exports = CORE;
 
 /* ================= CONFIG — edit before release ================= */
 const CONFIG = {
-  version: '2.0',
+  version: '2.1',
   ads: {
     // Google's official iOS TEST unit ids. Replace with your own from admob.google.com before submitting.
     rewarded: 'ca-app-pub-3940256099942544/1712485313',
@@ -749,7 +756,7 @@ const BOARDS = [
   { id: 'neon', name: 'Neon', price: 2600, deck: '#00d9f5', bottom: '#00e5ff', art: '#ff2fb2', wheel: '#ff2fb2' },
   { id: 'gold', name: '24K Gold', price: 4000, deck: '#f2c230', bottom: '#ffe17a', art: '#b8860b', wheel: '#fff6cf' },
 ];
-const ROSTER = {"version":"2.0","statScale":{"range":[1,5],"baseline":3,"stats":{"speed":"Whole-run tempo: +/-2.5% per point from 3 (the path never changes, only how fast it plays)","hang":"Slow motion while airborne: 5% per point above 3, faster air below 3 (same jump path)","spin":"Trick speed: flips and spins finish 7% faster per point above 3","style":"Trick points: +/-12% per point from 3","grind":"Rail points: +/-25% per point from 3","flow":"Timing windows (late jump off a ledge, early tap before landing): +15% per point above 3"}},"riders":[{"id":"rookie","name":"Rookie","price":0,"archetype":{"key":"balanced-street","label":"Balanced Street","blurb":"Classic cap-and-hoodie skater. Clean baseline physics and controls."},"stats":{"speed":3,"hang":3,"spin":3,"style":3,"grind":3,"flow":3},"perk":{"id":"none","name":"Fundamentals","text":"No gimmicks. The baseline every rider is measured against."},"colorPalette":{"primary":"#ff5a5f","secondary":"#3d6aa8","accent":"#2b2d42","skin":"#f1c27d","outline":"#1d1533"},"signatureProp":"Forward cap with a red brim, red hoodie with drawstrings, checkerboard slip-ons","silhouette":"Upright teen, average height, cap brim forward","deckStyle":{"name":"Street Classic","deck":"#e04848","bottom":"#2b2d42","art":"#ffffff","pattern":"stripes","wheel":"#f3efe4","hub":"#e04848","truck":"#9aa3b5"},"animations":{"idle":{"loop":"breathe","rate":0.5},"cruise":{"pushEvery":2.4,"bob":0.6},"air":{"tuck":0.45,"arms":0.85,"fx":"none"},"grind":{"balance":0.6,"fx":"sparks"},"trick":{"stretch":0,"fx":"none"},"land":{"squash":0.18,"fx":"dust"},"bail":{"face":"dizzy","drop":"cap","particles":["dust"],"colors":["#ffffff"]}}},{"id":"toast","name":"Toast","price":400,"archetype":{"key":"crisp-pop","label":"Crisp Pop","blurb":"Buttered toast slice in sneakers. Snappy ollies with crumb and butter feedback."},"stats":{"speed":3,"hang":2,"spin":4,"style":3,"grind":2,"flow":3},"perk":{"id":"crisp-pop","name":"Crisp Pop","text":"Every ollie scores +15 and sprays crumbs."},"colorPalette":{"primary":"#efc06a","secondary":"#b87532","accent":"#ffe27a","skin":"#efc06a","outline":"#1d1533"},"signatureProp":"Melting butter pat that drips on landings","silhouette":"Square slice with a domed top, noodle limbs","deckStyle":{"name":"Butter Board","deck":"#d9893f","bottom":"#f2c46d","art":"#ffe27a","pattern":"drips","wheel":"#ffe27a","hub":"#d9893f","truck":"#c9c2b6"},"animations":{"idle":{"loop":"bounce","rate":1.6},"cruise":{"pushEvery":2.0,"bob":1.1},"air":{"tuck":0.5,"arms":1,"fx":"crumbs"},"grind":{"balance":0.8,"fx":"sparks"},"trick":{"stretch":0.04,"fx":"none"},"land":{"squash":0.22,"fx":"butter"},"bail":{"face":"dizzy","drop":"butter","particles":["crumb"],"colors":["#d9893f","#efc06a","#ffe27a"]}}},{"id":"avocado","name":"Avocado","price":450,"archetype":{"key":"smooth-flow","label":"Smooth Flow","blurb":"Cap, shades and a shiny pit. Smooth carving and steady combo flow."},"stats":{"speed":3,"hang":3,"spin":3,"style":2,"grind":3,"flow":5},"perk":{"id":"steady-flow","name":"Steady Flow","text":"Clean trick landings build a Flow streak: +40 points per step until a sketchy landing or bail."},"colorPalette":{"primary":"#d8ea8e","secondary":"#3d7a2f","accent":"#8a5a35","skin":"#4f8f3a","outline":"#1d1533"},"signatureProp":"Mirrored shades and a glossy pit belly","silhouette":"Pear body, wide stance, cap on top","deckStyle":{"name":"Guac Deck","deck":"#5aa04a","bottom":"#d8ea8e","art":"#8a5a35","pattern":"spots","wheel":"#9bd66b","hub":"#3d7a2f","truck":"#c9c2b6"},"animations":{"idle":{"loop":"sway","rate":0.7},"cruise":{"pushEvery":2.6,"bob":0.5},"air":{"tuck":0.4,"arms":0.8,"fx":"none"},"grind":{"balance":0.4,"fx":"sparks"},"trick":{"stretch":0.03,"fx":"none"},"land":{"squash":0.2,"fx":"dust"},"bail":{"face":"dizzy","drop":"pit","particles":["leaf"],"colors":["#5aa04a","#d8ea8e"]}}},{"id":"possum","name":"Possum","price":500,"archetype":{"key":"scrappy-tech","label":"Scrappy Tech","blurb":"Street outfit and an expressive tail. Quick turns and fast trick execution."},"stats":{"speed":4,"hang":2,"spin":5,"style":3,"grind":2,"flow":3},"perk":{"id":"scrappy","name":"Scrappy","text":"Fakie tricks are worth +100% instead of +50%."},"colorPalette":{"primary":"#f6f5f1","secondary":"#8f8b97","accent":"#f2a5b2","skin":"#f3f0ea","outline":"#1d1533"},"signatureProp":"Long naked tail that curls in the air and swishes on rails; plays dead when it bails","silhouette":"Hunched and lanky, long pointed snout","deckStyle":{"name":"Night Shift","deck":"#4a4552","bottom":"#2f2b36","art":"#f2a5b2","pattern":"zigzag","wheel":"#f2a5b2","hub":"#4a4552","truck":"#9d99a5"},"animations":{"idle":{"loop":"look","rate":0.4},"cruise":{"pushEvery":1.9,"bob":0.5},"air":{"tuck":0.5,"arms":0.85,"fx":"tail-curl"},"grind":{"balance":0.7,"fx":"tail-swish"},"trick":{"stretch":0,"fx":"tail-curl"},"land":{"squash":0.16,"fx":"dust"},"bail":{"face":"play-dead","drop":"cap","particles":["dust"],"colors":["#ffffff"]}}},{"id":"pizza","name":"Pizza","price":600,"archetype":{"key":"high-energy-flair","label":"High-Energy Flair","blurb":"Chef hat and a cheesy slice body that stretches on big tricks."},"stats":{"speed":3,"hang":2,"spin":3,"style":5,"grind":2,"flow":2},"perk":{"id":"extra-cheese","name":"Extra Cheese","text":"Big tricks (360 Flip and 360 spins) score +50%."},"colorPalette":{"primary":"#f6c445","secondary":"#d9893f","accent":"#c8442f","skin":"#f6c445","outline":"#1d1533"},"signatureProp":"Pleated chef's toque, cheese-string arms with oven mitts","silhouette":"Downward triangle under a tall hat","deckStyle":{"name":"Pepperoni Pie","deck":"#f6c445","bottom":"#d9893f","art":"#c8442f","pattern":"dots","wheel":"#e63946","hub":"#ffffff","truck":"#c9c2b6"},"animations":{"idle":{"loop":"steam","rate":0.5},"cruise":{"pushEvery":2.2,"bob":0.7},"air":{"tuck":0.45,"arms":1,"fx":"none"},"grind":{"balance":0.7,"fx":"sparks"},"trick":{"stretch":0.14,"fx":"cheese-stretch"},"land":{"squash":0.24,"fx":"dust"},"bail":{"face":"dizzy","drop":"chef-hat","particles":["pepperoni"],"colors":["#c8442f","#f6c445"]}}},{"id":"pigeon","name":"Pigeon","price":700,"archetype":{"key":"agile-street","label":"Agile Street","blurb":"Compact city bird. Quick to get going and snappy on direction changes."},"stats":{"speed":4,"hang":3,"spin":4,"style":2,"grind":2,"flow":4},"perk":{"id":"crumb-snatcher","name":"Crumb Snatcher","text":"Grabs coins from much further away."},"colorPalette":{"primary":"#8f98aa","secondary":"#5fae8c","accent":"#d9552e","skin":"#7d879a","outline":"#1d1533"},"signatureProp":"Red high-tops and a crumpled note in its beak","silhouette":"Small round bird, low to the board","deckStyle":{"name":"Sidewalk","deck":"#8f98aa","bottom":"#5fae8c","art":"#8b70ad","pattern":"stripes","wheel":"#d9552e","hub":"#ffffff","truck":"#c9c2b6"},"animations":{"idle":{"loop":"peck","rate":1.2},"cruise":{"pushEvery":1.6,"bob":0.4},"air":{"tuck":0.4,"arms":1,"fx":"flap"},"grind":{"balance":0.5,"fx":"sparks"},"trick":{"stretch":0,"fx":"flap"},"land":{"squash":0.2,"fx":"dust"},"bail":{"face":"dizzy","drop":"note","particles":["feather"],"colors":["#8f98aa","#c9cfdb"]}}},{"id":"alien","name":"Alien","price":800,"archetype":{"key":"low-grav","label":"Low-Grav","blurb":"Three eyes, antennae and a space suit. Floaty airtime with sci-fi sparkle."},"stats":{"speed":2,"hang":5,"spin":3,"style":3,"grind":1,"flow":3},"perk":{"id":"low-grav","name":"Low Gravity","text":"Extra slow-motion hang time on every jump, jetpack trail included."},"colorPalette":{"primary":"#7ccf6a","secondary":"#dfe6f2","accent":"#7b4dff","skin":"#7ccf6a","outline":"#1d1533"},"signatureProp":"Glowing antennae and a mini jetpack that fires in the air","silhouette":"Tiny body under a huge bulb head with two antennae","deckStyle":{"name":"UFO","deck":"#7b4dff","bottom":"#1d1533","art":"#4fd1ff","pattern":"stars","wheel":"#4fd1ff","hub":"#ffffff","truck":"#cfd8e8"},"animations":{"idle":{"loop":"hover","rate":0.9},"cruise":{"pushEvery":2.8,"bob":0.4},"air":{"tuck":0.35,"arms":0.9,"fx":"jetpack"},"grind":{"balance":0.5,"fx":"sparks"},"trick":{"stretch":0,"fx":"jetpack"},"land":{"squash":0.12,"fx":"sparkle"},"bail":{"face":"dizzy","drop":null,"particles":["sparkle"],"colors":["#4fd1ff","#ff5fa2","#ffffff"]}}},{"id":"shiba","name":"Shiba","price":900,"archetype":{"key":"burst-chill","label":"Burst & Chill","blurb":"Shiba inu with expressive ears and a sleepy idle. Strong momentum in bursts."},"stats":{"speed":4,"hang":3,"spin":3,"style":3,"grind":2,"flow":3},"perk":{"id":"zoomies","name":"Zoomies","text":"3 clean tricks in a row start the Zoomies: double coins for 5 seconds."},"colorPalette":{"primary":"#e8a252","secondary":"#fbecd2","accent":"#d9433a","skin":"#e8a252","outline":"#1d1533"},"signatureProp":"Polka-dot bandana, curled tail, ears that perk up and flatten","silhouette":"Four legs, long low body, pointed ears","deckStyle":{"name":"Doge Deck","deck":"#e8a252","bottom":"#fbecd2","art":"#d9433a","pattern":"paws","wheel":"#fbecd2","hub":"#d9433a","truck":"#c9c2b6"},"animations":{"idle":{"loop":"sleep","rate":0.35},"cruise":{"pushEvery":0,"bob":0.5},"air":{"tuck":0.4,"arms":0.8,"fx":"ears-up"},"grind":{"balance":0.5,"fx":"sparks"},"trick":{"stretch":0,"fx":"ears-up"},"land":{"squash":0.2,"fx":"dust"},"bail":{"face":"dizzy","drop":null,"particles":["dust"],"colors":["#fbecd2","#e8a252"]}}},{"id":"redpanda","name":"Red Panda","price":1000,"archetype":{"key":"balance-grind","label":"Balance & Grind","blurb":"Headphones and a striped tail that counterbalances. Strong on rails."},"stats":{"speed":3,"hang":3,"spin":2,"style":2,"grind":5,"flow":4},"perk":{"id":"rail-rider","name":"Rail Rider","text":"Earn a coin every quarter second you grind: 2 or 3 per rail."},"colorPalette":{"primary":"#d9622b","secondary":"#f2c230","accent":"#2c3e6b","skin":"#d9622b","outline":"#1d1533"},"signatureProp":"Navy headphones with a pink glow, bobbing to the beat","silhouette":"Short and round with a huge ringed tail","deckStyle":{"name":"Bamboo","deck":"#2f6b4a","bottom":"#d9622b","art":"#f5b06e","pattern":"rings","wheel":"#f2c230","hub":"#2f6b4a","truck":"#c9c2b6"},"animations":{"idle":{"loop":"headbob","rate":0.9},"cruise":{"pushEvery":2.4,"bob":0.6},"air":{"tuck":0.45,"arms":0.85,"fx":"notes"},"grind":{"balance":1,"fx":"tail-balance"},"trick":{"stretch":0,"fx":"none"},"land":{"squash":0.2,"fx":"dust"},"bail":{"face":"dizzy","drop":"headphones","particles":["note"],"colors":["#ff5fa2","#ffd23f"]}}},{"id":"rooster","name":"Rooster","price":1100,"archetype":{"key":"bold-pop","label":"Bold Pop","blurb":"Crest, tail feathers and swagger. Big pop with a crow to match."},"stats":{"speed":3,"hang":3,"spin":3,"style":4,"grind":2,"flow":2},"perk":{"id":"bold-pop","name":"Bold Pop","text":"The higher in-air jump scores +40 and lets out a crow."},"colorPalette":{"primary":"#f6efe0","secondary":"#d63a35","accent":"#f2b632","skin":"#f6efe0","outline":"#1d1533"},"signatureProp":"Red cape and aviator goggles","silhouette":"Puffed chest, tall crest, fan of tail feathers","deckStyle":{"name":"Sunrise","deck":"#d63a35","bottom":"#f2b632","art":"#d63a35","pattern":"flames","wheel":"#f6efe0","hub":"#d63a35","truck":"#e0a81c"},"animations":{"idle":{"loop":"strut","rate":0.8},"cruise":{"pushEvery":2.4,"bob":0.5},"air":{"tuck":0.4,"arms":1,"fx":"crow"},"grind":{"balance":0.6,"fx":"sparks"},"trick":{"stretch":0,"fx":"crow"},"land":{"squash":0.18,"fx":"dust"},"bail":{"face":"dizzy","drop":"goggles","particles":["feather"],"colors":["#f6efe0","#d63a35"]}}},{"id":"cactus","name":"Cactus","price":1200,"archetype":{"key":"heavy-tank","label":"Heavy Tank","blurb":"Potted gym-bro cactus. Sturdy, heavy and very hard to stop."},"stats":{"speed":2,"hang":1,"spin":2,"style":3,"grind":4,"flow":3},"perk":{"id":"thick-skin","name":"Thick Skin","text":"Shrugs off one crash per level and keeps rolling from the last checkpoint."},"colorPalette":{"primary":"#4f9e4a","secondary":"#c7653a","accent":"#f07aa6","skin":"#4f9e4a","outline":"#1d1533"},"signatureProp":"Pink flower and a terracotta pot that cracks when it bails","silhouette":"Tall column with two flexed arms on a pot","deckStyle":{"name":"Terracotta","deck":"#c7653a","bottom":"#4f9e4a","art":"#f6e3c8","pattern":"zigzag","wheel":"#f07aa6","hub":"#ffffff","truck":"#c9c2b6"},"animations":{"idle":{"loop":"flex","rate":0.8},"cruise":{"pushEvery":0,"bob":0.3},"air":{"tuck":0.3,"arms":0.7,"fx":"none"},"grind":{"balance":0.3,"fx":"sparks"},"trick":{"stretch":0,"fx":"none"},"land":{"squash":0.08,"fx":"dust"},"bail":{"face":"dizzy","drop":"flower","particles":["shard"],"colors":["#c7653a","#dc7b4c","#5a3a26"]}}},{"id":"sloth","name":"Sloth","price":1300,"archetype":{"key":"chill-hangtime","label":"Chill Hangtime","blurb":"Beanie and a laid-back lean. Relaxed, floaty and forgiving."},"stats":{"speed":1,"hang":4,"spin":1,"style":2,"grind":3,"flow":5},"perk":{"id":"chill","name":"Chill","text":"Landing mid-trick still counts as clean. No sketchy landings."},"colorPalette":{"primary":"#3f8f8a","secondary":"#f1e3b8","accent":"#e08a2e","skin":"#a07a55","outline":"#1d1533"},"signatureProp":"Coffee mug, mouse slippers and an orange beanie","silhouette":"Tall, leaning back, arms down to the knees","deckStyle":{"name":"Sleepy Time","deck":"#3f8f8a","bottom":"#2c3e6b","art":"#f1e3b8","pattern":"moons","wheel":"#d9a066","hub":"#f1e3b8","truck":"#c9c2b6"},"animations":{"idle":{"loop":"doze","rate":0.3},"cruise":{"pushEvery":3.6,"bob":0.4},"air":{"tuck":0.35,"arms":0.8,"fx":"none"},"grind":{"balance":0.4,"fx":"sparks"},"trick":{"stretch":0,"fx":"none"},"land":{"squash":0.16,"fx":"dust"},"bail":{"face":"sleepy","drop":"mug","particles":["steam"],"colors":["#ffffff"]}}},{"id":"gator","name":"Gator","price":1400,"archetype":{"key":"power-speed","label":"Power & Speed","blurb":"Shades and a long tail. Fastest rider with big ramp momentum."},"stats":{"speed":5,"hang":2,"spin":2,"style":3,"grind":3,"flow":2},"perk":{"id":"ramp-rocket","name":"Ramp Rocket","text":"Big Air off any ramp scores +150."},"colorPalette":{"primary":"#5ea84a","secondary":"#ee8a3a","accent":"#2fb3c4","skin":"#5ea84a","outline":"#1d1533"},"signatureProp":"Wraparound shades and a red-and-white sweatband","silhouette":"Broad shoulders, long snout, long ridged tail","deckStyle":{"name":"Swamp Rocket","deck":"#ee8a3a","bottom":"#2f6b3a","art":"#ffd23f","pattern":"flames","wheel":"#3557c4","hub":"#ffffff","truck":"#c9c2b6"},"animations":{"idle":{"loop":"tail-sway","rate":0.6},"cruise":{"pushEvery":2.0,"bob":0.4},"air":{"tuck":0.4,"arms":0.8,"fx":"speed-lines"},"grind":{"balance":0.5,"fx":"sparks"},"trick":{"stretch":0,"fx":"none"},"land":{"squash":0.14,"fx":"dust"},"bail":{"face":"dizzy","drop":"shades","particles":["dust"],"colors":["#ffffff"]}}},{"id":"octopus","name":"Octopus","price":1600,"archetype":{"key":"wild-tricks","label":"Wild Tricks","blurb":"Tentacles and a bucket hat. Every arm goes wild in mid-air."},"stats":{"speed":3,"hang":3,"spin":4,"style":4,"grind":1,"flow":2},"perk":{"id":"eight-arms","name":"Eight Arms","text":"Combo bonus for 2+ tricks in one jump is doubled."},"colorPalette":{"primary":"#9b6ad6","secondary":"#3fb2a5","accent":"#f07a3a","skin":"#9b6ad6","outline":"#1d1533"},"signatureProp":"Bucket hat and a spare sneaker waved overhead","silhouette":"Round mantle with tentacles spreading in every direction","deckStyle":{"name":"Deep Sea","deck":"#3fb2a5","bottom":"#9b6ad6","art":"#f3e3f7","pattern":"waves","wheel":"#f07a3a","hub":"#ffffff","truck":"#c9c2b6"},"animations":{"idle":{"loop":"wiggle","rate":0.8},"cruise":{"pushEvery":0,"bob":0.5},"air":{"tuck":0.4,"arms":1,"fx":"tentacle-flail"},"grind":{"balance":0.6,"fx":"sparks"},"trick":{"stretch":0.05,"fx":"tentacle-flail"},"land":{"squash":0.22,"fx":"dust"},"bail":{"face":"dizzy","drop":"bucket-hat","particles":["ink"],"colors":["#2a1f4a","#4a3a6a"]}}},{"id":"raccoon","name":"Raccoon King","price":2000,"archetype":{"key":"style-flash","label":"Style & Flash","blurb":"Crown, cape and sceptre. A cape that billows at speed and very stylish tricks."},"stats":{"speed":3,"hang":3,"spin":3,"style":5,"grind":3,"flow":3},"perk":{"id":"royal-flourish","name":"Royal Flourish","text":"Every clean trick also pays 1 coin."},"colorPalette":{"primary":"#9b96a3","secondary":"#7b4dff","accent":"#f2c230","skin":"#9b96a3","outline":"#1d1533"},"signatureProp":"Gold jewelled crown, purple cape with ermine collar, orb sceptre","silhouette":"Round and upright, crown points and a streaming cape","deckStyle":{"name":"Royal","deck":"#7b4dff","bottom":"#2a1f4a","art":"#f2c230","pattern":"crowns","wheel":"#f2c230","hub":"#7b4dff","truck":"#e0a81c"},"animations":{"idle":{"loop":"regal","rate":0.5},"cruise":{"pushEvery":2.6,"bob":0.5},"air":{"tuck":0.4,"arms":0.85,"fx":"cape"},"grind":{"balance":0.5,"fx":"sparks"},"trick":{"stretch":0,"fx":"cape"},"land":{"squash":0.16,"fx":"sparkle"},"bail":{"face":"dizzy","drop":"crown","particles":["coin"],"colors":["#f2c230","#fff6cf"]}}},{"id":"blob","name":"Blobfish","price":2500,"archetype":{"key":"comedy-physics","label":"Comedy Physics","blurb":"Droopy, expressive and jiggly. Huge squash and stretch on every landing and bail."},"stats":{"speed":2,"hang":4,"spin":2,"style":4,"grind":2,"flow":4},"perk":{"id":"sympathy","name":"Sympathy Coins","text":"Every bail pays 25 coins. Nobody can stay mad at that face."},"colorPalette":{"primary":"#f2a9c0","secondary":"#e88aa8","accent":"#ffd23f","skin":"#f2a9c0","outline":"#1d1533"},"signatureProp":"Diving mask pushed up on its head, a trail of bubbles","silhouette":"Low wobbly dome with a huge droopy nose","deckStyle":{"name":"Bubblegum","deck":"#f2a9c0","bottom":"#9fe4ff","art":"#ffffff","pattern":"bubbles","wheel":"#ffd23f","hub":"#f2a9c0","truck":"#c9c2b6"},"animations":{"idle":{"loop":"jiggle","rate":1.1},"cruise":{"pushEvery":0,"bob":0.8},"air":{"tuck":0.3,"arms":0.7,"fx":"stretch"},"grind":{"balance":0.7,"fx":"sparks"},"trick":{"stretch":0.12,"fx":"none"},"land":{"squash":0.45,"fx":"splat"},"bail":{"face":"sad","drop":"mask","particles":["bubble"],"colors":["#c8f0ff","#ffffff"]}}},{"id":"hawk","name":"Hawk","price":3000,"archetype":{"key":"sky-ace","label":"Sky Ace","blurb":"Red-tailed hawk in a pilot's scarf. Wings spread wide in the air and strikes hardest from the high jump."},"stats":{"speed":4,"hang":4,"spin":4,"style":4,"grind":2,"flow":2},"perk":{"id":"sky-hunter","name":"Sky Hunter","text":"Tricks after the higher in-air jump score double, and every star pays 20 coins."},"colorPalette":{"primary":"#7a4a2a","secondary":"#f3e6cf","accent":"#c8552a","skin":"#7a4a2a","outline":"#1d1533"},"signatureProp":"White silk pilot's scarf streaming behind, gold leg band, rust-red tail fan","silhouette":"Lean upright raptor; huge spread wings in the air, hooked beak","deckStyle":{"name":"Sky Ace","deck":"#4a2c18","bottom":"#c8552a","art":"#f3e6cf","pattern":"feathers","wheel":"#f2c230","hub":"#4a2c18","truck":"#2d2a33"},"animations":{"idle":{"loop":"perch","rate":0.45},"cruise":{"pushEvery":0,"bob":0.4},"air":{"tuck":0.35,"arms":1,"fx":"wingspan"},"grind":{"balance":0.5,"fx":"wings-out"},"trick":{"stretch":0.04,"fx":"wingspan"},"land":{"squash":0.15,"fx":"dust"},"bail":{"face":"dizzy","drop":"scarf","particles":["feather"],"colors":["#7a4a2a","#f3e6cf","#c8552a"]}}}]}; // src/roster.json, inlined by build.py (schema: src/roster.d.ts, checked by test/roster_check.js)
+const ROSTER = {"version":"2.0","statScale":{"range":[1,5],"baseline":3,"stats":{"speed":"Whole-run tempo: +/-2.5% per point from 3 (the path never changes, only how fast it plays)","hang":"Slow motion while airborne: 5% per point above 3, faster air below 3 (same jump path)","spin":"Trick speed: flips and spins finish 7% faster per point above 3","style":"Trick points: +/-12% per point from 3","grind":"Rail points: +/-25% per point from 3","flow":"Timing windows (late jump off a ledge, early tap before landing): +15% per point above 3"}},"riders":[{"id":"rookie","name":"Rookie","price":0,"archetype":{"key":"balanced-street","label":"Balanced Street","blurb":"Classic cap-and-hoodie skater. Clean baseline physics and controls."},"stats":{"speed":3,"hang":3,"spin":3,"style":3,"grind":3,"flow":3},"perk":{"id":"none","name":"Fundamentals","text":"No gimmicks. The baseline every rider is measured against."},"signature":{"name":"Selfie Flip","text":"Snaps a mid-air selfie during a double kickflip."},"colorPalette":{"primary":"#ff5a5f","secondary":"#3d6aa8","accent":"#2b2d42","skin":"#f1c27d","outline":"#1d1533"},"signatureProp":"Forward cap with a red brim, red hoodie with drawstrings, checkerboard slip-ons","silhouette":"Upright teen, average height, cap brim forward","deckStyle":{"name":"Street Classic","deck":"#e04848","bottom":"#2b2d42","art":"#ffffff","pattern":"stripes","wheel":"#f3efe4","hub":"#e04848","truck":"#9aa3b5"},"animations":{"idle":{"loop":"breathe","rate":0.5},"cruise":{"pushEvery":2.4,"bob":0.6},"air":{"tuck":0.45,"arms":0.85,"fx":"none"},"grind":{"balance":0.6,"fx":"sparks"},"trick":{"stretch":0,"fx":"none"},"land":{"squash":0.18,"fx":"dust"},"bail":{"face":"dizzy","drop":"cap","particles":["dust"],"colors":["#ffffff"]}}},{"id":"toast","name":"Toast","price":400,"archetype":{"key":"crisp-pop","label":"Crisp Pop","blurb":"Buttered toast slice in sneakers. Snappy ollies with crumb and butter feedback."},"stats":{"speed":3,"hang":2,"spin":4,"style":3,"grind":2,"flow":3},"perk":{"id":"crisp-pop","name":"Crisp Pop","text":"Every ollie scores +15 and sprays crumbs."},"signature":{"name":"Butter Side Down","text":"Flips upside down like dropped toast. Butter side down, obviously."},"colorPalette":{"primary":"#efc06a","secondary":"#b87532","accent":"#ffe27a","skin":"#efc06a","outline":"#1d1533"},"signatureProp":"Melting butter pat that drips on landings","silhouette":"Square slice with a domed top, noodle limbs","deckStyle":{"name":"Butter Board","deck":"#d9893f","bottom":"#f2c46d","art":"#ffe27a","pattern":"drips","wheel":"#ffe27a","hub":"#d9893f","truck":"#c9c2b6"},"animations":{"idle":{"loop":"bounce","rate":1.6},"cruise":{"pushEvery":2.0,"bob":1.1},"air":{"tuck":0.5,"arms":1,"fx":"crumbs"},"grind":{"balance":0.8,"fx":"sparks"},"trick":{"stretch":0.04,"fx":"none"},"land":{"squash":0.22,"fx":"butter"},"bail":{"face":"dizzy","drop":"butter","particles":["crumb"],"colors":["#d9893f","#efc06a","#ffe27a"]}}},{"id":"avocado","name":"Avocado","price":450,"archetype":{"key":"smooth-flow","label":"Smooth Flow","blurb":"Cap, shades and a shiny pit. Smooth carving and steady combo flow."},"stats":{"speed":3,"hang":3,"spin":3,"style":2,"grind":3,"flow":5},"perk":{"id":"steady-flow","name":"Steady Flow","text":"Clean trick landings build a Flow streak: +40 points per step until a sketchy landing or bail."},"signature":{"name":"Pit Stop","text":"Pops his own pit out, bounces it off the board and catches it."},"colorPalette":{"primary":"#d8ea8e","secondary":"#3d7a2f","accent":"#8a5a35","skin":"#4f8f3a","outline":"#1d1533"},"signatureProp":"Mirrored shades and a glossy pit belly","silhouette":"Pear body, wide stance, cap on top","deckStyle":{"name":"Guac Deck","deck":"#5aa04a","bottom":"#d8ea8e","art":"#8a5a35","pattern":"spots","wheel":"#9bd66b","hub":"#3d7a2f","truck":"#c9c2b6"},"animations":{"idle":{"loop":"sway","rate":0.7},"cruise":{"pushEvery":2.6,"bob":0.5},"air":{"tuck":0.4,"arms":0.8,"fx":"none"},"grind":{"balance":0.4,"fx":"sparks"},"trick":{"stretch":0.03,"fx":"none"},"land":{"squash":0.2,"fx":"dust"},"bail":{"face":"dizzy","drop":"pit","particles":["leaf"],"colors":["#5aa04a","#d8ea8e"]}}},{"id":"possum","name":"Possum","price":500,"archetype":{"key":"scrappy-tech","label":"Scrappy Tech","blurb":"Street outfit and an expressive tail. Quick turns and fast trick execution."},"stats":{"speed":4,"hang":2,"spin":5,"style":3,"grind":2,"flow":3},"perk":{"id":"scrappy","name":"Scrappy","text":"Fakie tricks are worth +100% instead of +50%."},"signature":{"name":"Playing Possum","text":"Goes stiff and plays dead mid-air, then springs back to life."},"colorPalette":{"primary":"#f6f5f1","secondary":"#8f8b97","accent":"#f2a5b2","skin":"#f3f0ea","outline":"#1d1533"},"signatureProp":"Long naked tail that curls in the air and swishes on rails; plays dead when it bails","silhouette":"Hunched and lanky, long pointed snout","deckStyle":{"name":"Night Shift","deck":"#4a4552","bottom":"#2f2b36","art":"#f2a5b2","pattern":"zigzag","wheel":"#f2a5b2","hub":"#4a4552","truck":"#9d99a5"},"animations":{"idle":{"loop":"look","rate":0.4},"cruise":{"pushEvery":1.9,"bob":0.5},"air":{"tuck":0.5,"arms":0.85,"fx":"tail-curl"},"grind":{"balance":0.7,"fx":"tail-swish"},"trick":{"stretch":0,"fx":"tail-curl"},"land":{"squash":0.16,"fx":"dust"},"bail":{"face":"play-dead","drop":"cap","particles":["dust"],"colors":["#ffffff"]}}},{"id":"pizza","name":"Pizza","price":600,"archetype":{"key":"high-energy-flair","label":"High-Energy Flair","blurb":"Chef hat and a cheesy slice body that stretches on big tricks."},"stats":{"speed":3,"hang":2,"spin":3,"style":5,"grind":2,"flow":2},"perk":{"id":"extra-cheese","name":"Extra Cheese","text":"Big tricks (360 Flip and 360 spins) score +50%."},"signature":{"name":"Dough Toss","text":"Whirls up off the board like dough tossed in a pizzeria."},"colorPalette":{"primary":"#f6c445","secondary":"#d9893f","accent":"#c8442f","skin":"#f6c445","outline":"#1d1533"},"signatureProp":"Pleated chef's toque, cheese-string arms with oven mitts","silhouette":"Downward triangle under a tall hat","deckStyle":{"name":"Pepperoni Pie","deck":"#f6c445","bottom":"#d9893f","art":"#c8442f","pattern":"dots","wheel":"#e63946","hub":"#ffffff","truck":"#c9c2b6"},"animations":{"idle":{"loop":"steam","rate":0.5},"cruise":{"pushEvery":2.2,"bob":0.7},"air":{"tuck":0.45,"arms":1,"fx":"none"},"grind":{"balance":0.7,"fx":"sparks"},"trick":{"stretch":0.14,"fx":"cheese-stretch"},"land":{"squash":0.24,"fx":"dust"},"bail":{"face":"dizzy","drop":"chef-hat","particles":["pepperoni"],"colors":["#c8442f","#f6c445"]}}},{"id":"pigeon","name":"Pigeon","price":700,"archetype":{"key":"agile-street","label":"Agile Street","blurb":"Compact city bird. Quick to get going and snappy on direction changes."},"stats":{"speed":4,"hang":3,"spin":4,"style":2,"grind":2,"flow":4},"perk":{"id":"crumb-snatcher","name":"Crumb Snatcher","text":"Grabs coins from much further away."},"signature":{"name":"Flap Jack","text":"Flaps up off the deck and hovers while the board triple-flips."},"colorPalette":{"primary":"#8f98aa","secondary":"#5fae8c","accent":"#d9552e","skin":"#7d879a","outline":"#1d1533"},"signatureProp":"Red high-tops and a crumpled note in its beak","silhouette":"Small round bird, low to the board","deckStyle":{"name":"Sidewalk","deck":"#8f98aa","bottom":"#5fae8c","art":"#8b70ad","pattern":"stripes","wheel":"#d9552e","hub":"#ffffff","truck":"#c9c2b6"},"animations":{"idle":{"loop":"peck","rate":1.2},"cruise":{"pushEvery":1.6,"bob":0.4},"air":{"tuck":0.4,"arms":1,"fx":"flap"},"grind":{"balance":0.5,"fx":"sparks"},"trick":{"stretch":0,"fx":"flap"},"land":{"squash":0.2,"fx":"dust"},"bail":{"face":"dizzy","drop":"note","particles":["feather"],"colors":["#8f98aa","#c9cfdb"]}}},{"id":"alien","name":"Alien","price":800,"archetype":{"key":"low-grav","label":"Low-Grav","blurb":"Three eyes, antennae and a space suit. Floaty airtime with sci-fi sparkle."},"stats":{"speed":2,"hang":5,"spin":3,"style":3,"grind":1,"flow":3},"perk":{"id":"low-grav","name":"Low Gravity","text":"Extra slow-motion hang time on every jump, jetpack trail included."},"signature":{"name":"Abduction","text":"Beams his own board up in a tractor beam, then drops back on."},"colorPalette":{"primary":"#7ccf6a","secondary":"#dfe6f2","accent":"#7b4dff","skin":"#7ccf6a","outline":"#1d1533"},"signatureProp":"Glowing antennae and a mini jetpack that fires in the air","silhouette":"Tiny body under a huge bulb head with two antennae","deckStyle":{"name":"UFO","deck":"#7b4dff","bottom":"#1d1533","art":"#4fd1ff","pattern":"stars","wheel":"#4fd1ff","hub":"#ffffff","truck":"#cfd8e8"},"animations":{"idle":{"loop":"hover","rate":0.9},"cruise":{"pushEvery":2.8,"bob":0.4},"air":{"tuck":0.35,"arms":0.9,"fx":"jetpack"},"grind":{"balance":0.5,"fx":"sparks"},"trick":{"stretch":0,"fx":"jetpack"},"land":{"squash":0.12,"fx":"sparkle"},"bail":{"face":"dizzy","drop":null,"particles":["sparkle"],"colors":["#4fd1ff","#ff5fa2","#ffffff"]}}},{"id":"shiba","name":"Shiba","price":900,"archetype":{"key":"burst-chill","label":"Burst & Chill","blurb":"Shiba inu with expressive ears and a sleepy idle. Strong momentum in bursts."},"stats":{"speed":4,"hang":3,"spin":3,"style":3,"grind":2,"flow":3},"perk":{"id":"zoomies","name":"Zoomies","text":"3 clean tricks in a row start the Zoomies: double coins for 5 seconds."},"signature":{"name":"Tail Chaser","text":"Gets distracted and chases his own tail in circles."},"colorPalette":{"primary":"#e8a252","secondary":"#fbecd2","accent":"#d9433a","skin":"#e8a252","outline":"#1d1533"},"signatureProp":"Polka-dot bandana, curled tail, ears that perk up and flatten","silhouette":"Four legs, long low body, pointed ears","deckStyle":{"name":"Doge Deck","deck":"#e8a252","bottom":"#fbecd2","art":"#d9433a","pattern":"paws","wheel":"#fbecd2","hub":"#d9433a","truck":"#c9c2b6"},"animations":{"idle":{"loop":"sleep","rate":0.35},"cruise":{"pushEvery":0,"bob":0.5},"air":{"tuck":0.4,"arms":0.8,"fx":"ears-up"},"grind":{"balance":0.5,"fx":"sparks"},"trick":{"stretch":0,"fx":"ears-up"},"land":{"squash":0.2,"fx":"dust"},"bail":{"face":"dizzy","drop":null,"particles":["dust"],"colors":["#fbecd2","#e8a252"]}}},{"id":"redpanda","name":"Red Panda","price":1000,"archetype":{"key":"balance-grind","label":"Balance & Grind","blurb":"Headphones and a striped tail that counterbalances. Strong on rails."},"stats":{"speed":3,"hang":3,"spin":2,"style":2,"grind":5,"flow":4},"perk":{"id":"rail-rider","name":"Rail Rider","text":"Earn a coin every quarter second you grind: 2 or 3 per rail."},"signature":{"name":"Bass Drop","text":"Drops the beat and breaks into a headspin on the deck."},"colorPalette":{"primary":"#d9622b","secondary":"#f2c230","accent":"#2c3e6b","skin":"#d9622b","outline":"#1d1533"},"signatureProp":"Navy headphones with a pink glow, bobbing to the beat","silhouette":"Short and round with a huge ringed tail","deckStyle":{"name":"Bamboo","deck":"#2f6b4a","bottom":"#d9622b","art":"#f5b06e","pattern":"rings","wheel":"#f2c230","hub":"#2f6b4a","truck":"#c9c2b6"},"animations":{"idle":{"loop":"headbob","rate":0.9},"cruise":{"pushEvery":2.4,"bob":0.6},"air":{"tuck":0.45,"arms":0.85,"fx":"notes"},"grind":{"balance":1,"fx":"tail-balance"},"trick":{"stretch":0,"fx":"none"},"land":{"squash":0.2,"fx":"dust"},"bail":{"face":"dizzy","drop":"headphones","particles":["note"],"colors":["#ff5fa2","#ffd23f"]}}},{"id":"rooster","name":"Rooster","price":1100,"archetype":{"key":"bold-pop","label":"Bold Pop","blurb":"Crest, tail feathers and swagger. Big pop with a crow to match."},"stats":{"speed":3,"hang":3,"spin":3,"style":4,"grind":2,"flow":2},"perk":{"id":"bold-pop","name":"Bold Pop","text":"The higher in-air jump scores +40 and lets out a crow."},"signature":{"name":"Rise and Shine","text":"Superhero pose, cape out, and the loudest wake-up call ever."},"colorPalette":{"primary":"#f6efe0","secondary":"#d63a35","accent":"#f2b632","skin":"#f6efe0","outline":"#1d1533"},"signatureProp":"Red cape and aviator goggles","silhouette":"Puffed chest, tall crest, fan of tail feathers","deckStyle":{"name":"Sunrise","deck":"#d63a35","bottom":"#f2b632","art":"#d63a35","pattern":"flames","wheel":"#f6efe0","hub":"#d63a35","truck":"#e0a81c"},"animations":{"idle":{"loop":"strut","rate":0.8},"cruise":{"pushEvery":2.4,"bob":0.5},"air":{"tuck":0.4,"arms":1,"fx":"crow"},"grind":{"balance":0.6,"fx":"sparks"},"trick":{"stretch":0,"fx":"crow"},"land":{"squash":0.18,"fx":"dust"},"bail":{"face":"dizzy","drop":"goggles","particles":["feather"],"colors":["#f6efe0","#d63a35"]}}},{"id":"cactus","name":"Cactus","price":1200,"archetype":{"key":"heavy-tank","label":"Heavy Tank","blurb":"Potted gym-bro cactus. Sturdy, heavy and very hard to stop."},"stats":{"speed":2,"hang":1,"spin":2,"style":3,"grind":4,"flow":3},"perk":{"id":"thick-skin","name":"Thick Skin","text":"Shrugs off one crash per level and keeps rolling from the last checkpoint."},"signature":{"name":"Free Hugs","text":"Goes in for a big hug. Needles fly everywhere."},"colorPalette":{"primary":"#4f9e4a","secondary":"#c7653a","accent":"#f07aa6","skin":"#4f9e4a","outline":"#1d1533"},"signatureProp":"Pink flower and a terracotta pot that cracks when it bails","silhouette":"Tall column with two flexed arms on a pot","deckStyle":{"name":"Terracotta","deck":"#c7653a","bottom":"#4f9e4a","art":"#f6e3c8","pattern":"zigzag","wheel":"#f07aa6","hub":"#ffffff","truck":"#c9c2b6"},"animations":{"idle":{"loop":"flex","rate":0.8},"cruise":{"pushEvery":0,"bob":0.3},"air":{"tuck":0.3,"arms":0.7,"fx":"none"},"grind":{"balance":0.3,"fx":"sparks"},"trick":{"stretch":0,"fx":"none"},"land":{"squash":0.08,"fx":"dust"},"bail":{"face":"dizzy","drop":"flower","particles":["shard"],"colors":["#c7653a","#dc7b4c","#5a3a26"]}}},{"id":"sloth","name":"Sloth","price":1300,"archetype":{"key":"chill-hangtime","label":"Chill Hangtime","blurb":"Beanie and a laid-back lean. Relaxed, floaty and forgiving."},"stats":{"speed":1,"hang":4,"spin":1,"style":2,"grind":3,"flow":5},"perk":{"id":"chill","name":"Chill","text":"Landing mid-trick still counts as clean. No sketchy landings."},"signature":{"name":"Coffee Break","text":"Leans back mid-air for a slow sip of coffee. No rush."},"colorPalette":{"primary":"#3f8f8a","secondary":"#f1e3b8","accent":"#e08a2e","skin":"#a07a55","outline":"#1d1533"},"signatureProp":"Coffee mug, mouse slippers and an orange beanie","silhouette":"Tall, leaning back, arms down to the knees","deckStyle":{"name":"Sleepy Time","deck":"#3f8f8a","bottom":"#2c3e6b","art":"#f1e3b8","pattern":"moons","wheel":"#d9a066","hub":"#f1e3b8","truck":"#c9c2b6"},"animations":{"idle":{"loop":"doze","rate":0.3},"cruise":{"pushEvery":3.6,"bob":0.4},"air":{"tuck":0.35,"arms":0.8,"fx":"none"},"grind":{"balance":0.4,"fx":"sparks"},"trick":{"stretch":0,"fx":"none"},"land":{"squash":0.16,"fx":"dust"},"bail":{"face":"sleepy","drop":"mug","particles":["steam"],"colors":["#ffffff"]}}},{"id":"gator","name":"Gator","price":1400,"archetype":{"key":"power-speed","label":"Power & Speed","blurb":"Shades and a long tail. Fastest rider with big ramp momentum."},"stats":{"speed":5,"hang":2,"spin":2,"style":3,"grind":3,"flow":2},"perk":{"id":"ramp-rocket","name":"Ramp Rocket","text":"Big Air off any ramp scores +150."},"signature":{"name":"Death Roll","text":"Spins board and all into a full alligator roll. CHOMP."},"colorPalette":{"primary":"#5ea84a","secondary":"#ee8a3a","accent":"#2fb3c4","skin":"#5ea84a","outline":"#1d1533"},"signatureProp":"Wraparound shades and a red-and-white sweatband","silhouette":"Broad shoulders, long snout, long ridged tail","deckStyle":{"name":"Swamp Rocket","deck":"#ee8a3a","bottom":"#2f6b3a","art":"#ffd23f","pattern":"flames","wheel":"#3557c4","hub":"#ffffff","truck":"#c9c2b6"},"animations":{"idle":{"loop":"tail-sway","rate":0.6},"cruise":{"pushEvery":2.0,"bob":0.4},"air":{"tuck":0.4,"arms":0.8,"fx":"speed-lines"},"grind":{"balance":0.5,"fx":"sparks"},"trick":{"stretch":0,"fx":"none"},"land":{"squash":0.14,"fx":"dust"},"bail":{"face":"dizzy","drop":"shades","particles":["dust"],"colors":["#ffffff"]}}},{"id":"octopus","name":"Octopus","price":1600,"archetype":{"key":"wild-tricks","label":"Wild Tricks","blurb":"Tentacles and a bucket hat. Every arm goes wild in mid-air."},"stats":{"speed":3,"hang":3,"spin":4,"style":4,"grind":1,"flow":2},"perk":{"id":"eight-arms","name":"Eight Arms","text":"Combo bonus for 2+ tricks in one jump is doubled."},"signature":{"name":"Eight-Arm Juggle","text":"Juggles his board with a sneaker and a fish, then catches it."},"colorPalette":{"primary":"#9b6ad6","secondary":"#3fb2a5","accent":"#f07a3a","skin":"#9b6ad6","outline":"#1d1533"},"signatureProp":"Bucket hat and a spare sneaker waved overhead","silhouette":"Round mantle with tentacles spreading in every direction","deckStyle":{"name":"Deep Sea","deck":"#3fb2a5","bottom":"#9b6ad6","art":"#f3e3f7","pattern":"waves","wheel":"#f07a3a","hub":"#ffffff","truck":"#c9c2b6"},"animations":{"idle":{"loop":"wiggle","rate":0.8},"cruise":{"pushEvery":0,"bob":0.5},"air":{"tuck":0.4,"arms":1,"fx":"tentacle-flail"},"grind":{"balance":0.6,"fx":"sparks"},"trick":{"stretch":0.05,"fx":"tentacle-flail"},"land":{"squash":0.22,"fx":"dust"},"bail":{"face":"dizzy","drop":"bucket-hat","particles":["ink"],"colors":["#2a1f4a","#4a3a6a"]}}},{"id":"raccoon","name":"Raccoon King","price":2000,"archetype":{"key":"style-flash","label":"Style & Flash","blurb":"Crown, cape and sceptre. A cape that billows at speed and very stylish tricks."},"stats":{"speed":3,"hang":3,"spin":3,"style":5,"grind":3,"flow":3},"perk":{"id":"royal-flourish","name":"Royal Flourish","text":"Every clean trick also pays 1 coin."},"signature":{"name":"Royal Wave","text":"Sits on his board like a throne and waves while gold rains down."},"colorPalette":{"primary":"#9b96a3","secondary":"#7b4dff","accent":"#f2c230","skin":"#9b96a3","outline":"#1d1533"},"signatureProp":"Gold jewelled crown, purple cape with ermine collar, orb sceptre","silhouette":"Round and upright, crown points and a streaming cape","deckStyle":{"name":"Royal","deck":"#7b4dff","bottom":"#2a1f4a","art":"#f2c230","pattern":"crowns","wheel":"#f2c230","hub":"#7b4dff","truck":"#e0a81c"},"animations":{"idle":{"loop":"regal","rate":0.5},"cruise":{"pushEvery":2.6,"bob":0.5},"air":{"tuck":0.4,"arms":0.85,"fx":"cape"},"grind":{"balance":0.5,"fx":"sparks"},"trick":{"stretch":0,"fx":"cape"},"land":{"squash":0.16,"fx":"sparkle"},"bail":{"face":"dizzy","drop":"crown","particles":["coin"],"colors":["#f2c230","#fff6cf"]}}},{"id":"blob","name":"Blobfish","price":2500,"archetype":{"key":"comedy-physics","label":"Comedy Physics","blurb":"Droopy, expressive and jiggly. Huge squash and stretch on every landing and bail."},"stats":{"speed":2,"hang":4,"spin":2,"style":4,"grind":2,"flow":4},"perk":{"id":"sympathy","name":"Sympathy Coins","text":"Every bail pays 25 coins. Nobody can stay mad at that face."},"signature":{"name":"Belly Flop","text":"The world's floppiest belly flop. SPLAT."},"colorPalette":{"primary":"#f2a9c0","secondary":"#e88aa8","accent":"#ffd23f","skin":"#f2a9c0","outline":"#1d1533"},"signatureProp":"Diving mask pushed up on its head, a trail of bubbles","silhouette":"Low wobbly dome with a huge droopy nose","deckStyle":{"name":"Bubblegum","deck":"#f2a9c0","bottom":"#9fe4ff","art":"#ffffff","pattern":"bubbles","wheel":"#ffd23f","hub":"#f2a9c0","truck":"#c9c2b6"},"animations":{"idle":{"loop":"jiggle","rate":1.1},"cruise":{"pushEvery":0,"bob":0.8},"air":{"tuck":0.3,"arms":0.7,"fx":"stretch"},"grind":{"balance":0.7,"fx":"sparks"},"trick":{"stretch":0.12,"fx":"none"},"land":{"squash":0.45,"fx":"splat"},"bail":{"face":"sad","drop":"mask","particles":["bubble"],"colors":["#c8f0ff","#ffffff"]}}},{"id":"hawk","name":"Hawk","price":3000,"archetype":{"key":"sky-ace","label":"Sky Ace","blurb":"Red-tailed hawk in a pilot's scarf. Wings spread wide in the air and strikes hardest from the high jump."},"stats":{"speed":4,"hang":4,"spin":4,"style":4,"grind":2,"flow":2},"perk":{"id":"sky-hunter","name":"Sky Hunter","text":"Tricks after the higher in-air jump score double, and every star pays 20 coins."},"signature":{"name":"Dive Bomb","text":"Soars up with a screech, then nose-dives back onto the deck."},"colorPalette":{"primary":"#7a4a2a","secondary":"#f3e6cf","accent":"#c8552a","skin":"#7a4a2a","outline":"#1d1533"},"signatureProp":"White silk pilot's scarf streaming behind, gold leg band, rust-red tail fan","silhouette":"Lean upright raptor; huge spread wings in the air, hooked beak","deckStyle":{"name":"Sky Ace","deck":"#4a2c18","bottom":"#c8552a","art":"#f3e6cf","pattern":"feathers","wheel":"#f2c230","hub":"#4a2c18","truck":"#2d2a33"},"animations":{"idle":{"loop":"perch","rate":0.45},"cruise":{"pushEvery":0,"bob":0.4},"air":{"tuck":0.35,"arms":1,"fx":"wingspan"},"grind":{"balance":0.5,"fx":"wings-out"},"trick":{"stretch":0.04,"fx":"wingspan"},"land":{"squash":0.15,"fx":"dust"},"bail":{"face":"dizzy","drop":"scarf","particles":["feather"],"colors":["#7a4a2a","#f3e6cf","#c8552a"]}}}]}; // src/roster.json, inlined by build.py (schema: src/roster.d.ts, checked by test/roster_check.js)
 const RIDERS = ROSTER.riders;
 const STAT_KEYS = [['speed', 'Speed'], ['hang', 'Hang'], ['spin', 'Spin'], ['style', 'Style'], ['grind', 'Grind'], ['flow', 'Flow']];
 // what a rider's stats + perk do. None of these change a jump path, so every level and coin trail works for every rider.
@@ -775,7 +782,8 @@ const WORLD_UI = [
 
 /* ================= tricks ================= */
 // What each gesture does in the air. 'tap' = a second tap while airborne.
-// Nollie (straight up), board tricks (diagonal swipes) and body spins (left/right swipes; keep holding to turn a 180 into a 360).
+// Nollie (straight up), each rider's signature trick (straight down), board tricks (diagonal swipes)
+// and body spins (left/right swipes; keep holding to turn a 180 into a 360).
 const TRICKS = {
   nollie: { name: 'Nollie', dur: 0.34, pts: 100, col: '#7affc4' },
   kickflip: { name: 'Kickflip', dur: 0.36, pts: 150, col: '#ffd23f' },
@@ -784,21 +792,22 @@ const TRICKS = {
   shove: { name: 'Pop Shove-it', dur: 0.32, pts: 120, col: '#7ef0ff' },
   s180: { name: '180', pts: 150, col: '#a6ff7a' },
   s360: { name: '360', pts: 400, col: '#c2a3ff' },
+  sig: { name: 'Signature', dur: 0.5, pts: 450, col: '#ff7ae6' }, // name + animation come from the rider (roster signature, SIG in riders.js)
 };
-const GESTURE = { up: 'nollie', ur: 'kickflip', dr: 'heelflip', dl: 'tre', ul: 'shove', left: 'spinL', right: 'spinR' };
+const GESTURE = { up: 'nollie', ur: 'kickflip', dr: 'heelflip', dl: 'tre', ul: 'shove', left: 'spinL', right: 'spinR', down: 'sig' };
 const MOVES = [
-  { g: 'up', key: 'nollie' }, { g: 'ur', key: 'kickflip' }, { g: 'dr', key: 'heelflip' }, { g: 'dl', key: 'tre' }, { g: 'ul', key: 'shove' },
+  { g: 'down', key: 'sig' }, { g: 'up', key: 'nollie' }, { g: 'ur', key: 'kickflip' }, { g: 'dr', key: 'heelflip' }, { g: 'dl', key: 'tre' }, { g: 'ul', key: 'shove' },
   { g: 'left', key: 's180', name: 'Spin left', sub: '180 · hold for 360' },
   { g: 'right', key: 's180', name: 'Spin right', sub: '180 · hold for 360' },
 ];
 const SPIN_RATE = Math.PI / 0.3; // a 180 takes 0.3 s, a 360 0.6 s (a higher jump gives ~0.75 s of air)
 const FAKIE_BONUS = 1.5;
-// which way did the finger go? straight up = nollie, straight down = no trick (just the jump)
+// which way did the finger go? straight up = nollie, straight down = the rider's signature trick
 function classify(dx, dy) {
   const th = (Math.atan2(-dy, dx) * 180) / Math.PI, a = Math.abs(th);
   if (a <= 25) return 'right';
   if (a >= 155) return 'left';
-  if (a >= 75 && a <= 105) return th > 0 ? 'up' : null;
+  if (a >= 75 && a <= 105) return th > 0 ? 'up' : 'down';
   if (th > 0) return th < 90 ? 'ur' : 'ul';
   return th > -90 ? 'dr' : 'dl';
 }
@@ -873,6 +882,20 @@ const Sound = {
       case 'nope': this.osc(D, t, 200, 0.14, 'square', 0.08, 140); break;
       case 'crow': this.osc(D, t, 520, 0.09, 'sawtooth', 0.1, 760); this.osc(D, t + 0.09, 760, 0.1, 'sawtooth', 0.09, 680); this.osc(D, t + 0.2, 700, 0.26, 'sawtooth', 0.09, 420); break;
       case 'zoom': [523, 784, 1047, 1568].forEach((f, i) => this.osc(D, t + i * 0.04, f, 0.1, 'triangle', 0.15)); this.hiss(D, t, 0.4, 0.2, 'bandpass', 900, 0.7, 4000); break;
+      case 'sig': this.hiss(D, t, 0.34, 0.26, 'bandpass', 600, 0.9, 3600); this.osc(D, t, 392, 0.22, 'triangle', 0.16, 880); [1175, 1568].forEach((f, i) => this.osc(D, t + 0.12 + i * 0.07, f, 0.16, 'triangle', 0.1)); break;
+      case 'snap': this.hiss(D, t, 0.04, 0.5, 'highpass', 3000); this.hiss(D, t + 0.07, 0.05, 0.4, 'highpass', 2200); this.osc(D, t, 1800, 0.03, 'square', 0.05); break;
+      case 'splat': this.hiss(D, t, 0.3, 0.7, 'lowpass', 1400, 0.8, 180); this.osc(D, t, 170, 0.22, 'sine', 0.5, 55); break;
+      case 'chomp': for (const k of [0, 0.13]) { this.osc(D, t + k, 150, 0.07, 'square', 0.12, 70); this.hiss(D, t + k, 0.05, 0.45, 'bandpass', 1800, 1.2); } break;
+      case 'skree': this.osc(D, t, 1900, 0.5, 'sawtooth', 0.06, 1150); this.osc(D, t + 0.01, 2450, 0.45, 'triangle', 0.05, 1500); this.hiss(D, t, 0.4, 0.12, 'bandpass', 3000, 2); break;
+      case 'beam': this.osc(D, t, 220, 0.55, 'sine', 0.16, 880); this.osc(D, t, 440, 0.55, 'triangle', 0.06, 1760); break;
+      case 'woof': for (const k of [0, 0.16]) { this.osc(D, t + k, 330, 0.11, 'sawtooth', 0.09, 170); this.hiss(D, t + k, 0.08, 0.25, 'bandpass', 700, 1); } break;
+      case 'boing': this.osc(D, t, 150, 0.3, 'triangle', 0.3, 620); break;
+      case 'pop': this.osc(D, t, 520, 0.07, 'sine', 0.35, 1500); break;
+      case 'drop': this.hiss(D, t, 0.12, 0.35, 'bandpass', 2400, 1, 400); this.osc(D, t + 0.1, 90, 0.45, 'sawtooth', 0.12, 42); this.osc(D, t + 0.1, 45, 0.45, 'sine', 0.4, 38); break;
+      case 'sip': this.hiss(D, t, 0.32, 0.18, 'bandpass', 2600, 3); this.osc(D, t + 0.3, 330, 0.3, 'triangle', 0.12, 250); break;
+      case 'needles': this.hiss(D, t, 0.28, 0.32, 'highpass', 3500); for (let i = 0; i < 4; i++) this.osc(D, t + i * 0.04, 2200 + i * 300, 0.04, 'square', 0.03); break;
+      case 'coo': this.osc(D, t, 470, 0.16, 'sine', 0.22, 360); this.osc(D, t + 0.18, 420, 0.2, 'sine', 0.2, 330); break;
+      case 'buzz': this.osc(D, t, 210, 0.4, 'sawtooth', 0.035, 260); break;
       case 'bonk': this.osc(D, t, 180, 0.18, 'sine', 0.4, 90); this.hiss(D, t, 0.12, 0.3, 'lowpass', 900); break;
     }
   },
@@ -1471,11 +1494,13 @@ function joint(ax, ay, bx, by, L, sx, sy) {
   const mx = ax + (dx / D) * d * 0.5, my = ay + (dy / D) * d * 0.5, nx = -dy / D, ny = dx / D, s = nx * sx + ny * sy >= 0 ? 1 : -1;
   return [mx + nx * k * s, my + ny * k * s];
 }
+let LASTJ = null;   // the latest rig() result, so a signature-trick prop can sit in a hand
 // where every joint goes for a pose. S = body plan (leg, torso, arm lengths, slouch...)
 function rig(onDeck, P, S) {
   const cr = P.crouch, a = P.arm, ly = P.lift || 0, st = S.stance || 8, Lg = S.leg || 13, an = S.ankle ?? 3;
   let fb = onDeck(-st), ff = onDeck(st + (S.front || 0));
   if (P.feetUp) { fb = [fb[0] - 2, fb[1] - P.feetUp]; ff = [ff[0] + 2, ff[1] - P.feetUp]; }
+  if (P.feet) { fb = P.feet[0]; ff = P.feet[1]; }   // signature tricks: feet off the board
   if (P.push > 0) {
     const q = P.push, s = st / 8;
     if (q < 0.3) { const u = q / 0.3; fb = [lerp(-st, 2 * s, u), lerp(-10.2, 0, u)]; }
@@ -1492,10 +1517,12 @@ function rig(onDeck, P, S) {
   let hb = [sb[0] - (4 + 10 * a) * k, sb[1] + (13 - 25 * a) * k], hf = [sf[0] + (5 + 10 * a) * k, sf[1] + (12 - 19 * a) * k];
   if (S.hands) [hb, hf] = S.hands(a, shx, shy, A, cr);
   if (P.grab) hf = [lerp(hf[0], 6, P.grab), lerp(hf[1], -12 - ly, P.grab)];
+  if (P.reach) { const k = P.reach[2] ?? 1; hf = [lerp(hf[0], P.reach[0], k), lerp(hf[1], P.reach[1], k)]; }   // signature tricks: front hand to a point
+  if (P.reachB) { const k = P.reachB[2] ?? 1; hb = [lerp(hb[0], P.reachB[0], k), lerp(hb[1], P.reachB[1], k)]; }
   hb = reach(sb, hb, 2 * A - 0.2); hf = reach(sf, hf, 2 * A - 0.2);
   const eb = joint(sb[0], sb[1], hb[0], hb[1], A, -0.3, 1), ef = joint(sf[0], sf[1], hf[0], hf[1], A, -0.3, 1);
   const nk = S.neck ?? 3, hd = [shx + Math.sin(ang * (S.headLean ?? 0.6)) * nk + (S.headX ?? 1.5), shy - nk - (S.headR ?? 7.5) * 0.8];
-  return { fb, ff, ab, af, hx, hy, hpb, hpf, kb, kf, ang, T, shx, shy, sb, sf, hb, hf, eb, ef, hd, a, cr, ly, rot: P.rot, t: now(), air: (P.feetUp || 0) > 0 || a > 0.7 };
+  return (LASTJ = { fb, ff, ab, af, hx, hy, hpb, hpf, kb, kf, ang, T, shx, shy, sb, sf, hb, hf, eb, ef, hd, a, cr, ly, rot: P.rot, t: now(), air: (P.feetUp || 0) > 0 || a > 0.7 });
 }
 // draw something in the torso's own frame (origin at the hip, y up the spine is negative)
 function inTorso(c, J, fn) { c.save(); c.translate(J.hx, J.hy); c.rotate(J.ang); fn(c, J.T); c.restore(); }
@@ -1595,11 +1622,12 @@ DRAW.rookie = (c, R, B, P, noBoard) => {
 // baggy joggers, backwards cap, long naked pink tail with a dark furry base
 DRAW.possum = (c, R, B, P, noBoard) => {
   const J = rig(deckPts(c, B, P, noBoard), P, { leg: 13.6, torso: 14.5, arm: 8.8, slouch: 0.42, bend: 0.22, headR: 8, neck: 1.2, headX: 5.5, stance: 8.5 });
-  const hood = '#f6f5f1', jog = '#8f8b97', pink = '#f2a5b2', t = J.t, st = P.state, bail = st === 'bail';
+  const hood = '#f6f5f1', jog = '#8f8b97', pink = '#f2a5b2', t = J.t, st = P.state, bail = st === 'bail', dead = bail || P.dead; // P.dead: his signature trick
   // tail: lazy sway when cruising, curls tight in the air, swishes fast on rails, goes limp when he plays dead
-  const curl = st === 'air' || st === 'trick' ? 1 : st === 'idle' ? 0.5 : 0, w = bail ? 0 : st === 'grind' ? Math.sin(t * 9) * 2.2 : Math.sin(t * 2.4);
+  const curl = dead ? 0 : st === 'air' || st === 'trick' ? 1 : st === 'idle' ? 0.5 : 0, w = dead ? 0 : st === 'grind' ? Math.sin(t * 9) * 2.2 : Math.sin(t * 2.4);
   const tx = J.hx - 28 + curl * 6, ty = J.hy - 1 + w * 2 - curl * 4;
-  const tb = bail ? ribbon([[J.hx - 3, J.hy + 1, J.hx - 12, J.hy + 6, J.hx - 24, J.hy + 6, J.hx - 32, J.hy + 4]], (g) => 2.9 - 2.1 * g, 12)
+  const tb = P.dead && !bail ? ribbon([[J.hx - 2, J.hy + 1, J.hx - 4, J.hy + 10, J.hx + 1, J.hy + 20, J.hx + 7, J.hy + 27]], (g) => 2.9 - 2.1 * g, 12)  // stiff along the deck while he plays dead
+    : dead ? ribbon([[J.hx - 3, J.hy + 1, J.hx - 12, J.hy + 6, J.hx - 24, J.hy + 6, J.hx - 32, J.hy + 4]], (g) => 2.9 - 2.1 * g, 12)
     : ribbon([[J.hx - 3, J.hy + 1, J.hx - 12, J.hy + 12, J.hx - 26 + curl * 4, J.hy + 9, tx, ty], [tx, ty, tx - 1.5 + curl * 3, ty - 7 - curl * 2, tx + 5 + curl * 4, ty - 9 + curl * 4, tx + 6 + curl * 2, ty - 4.5 + curl * 6]], (g) => 2.9 - 2.1 * g, 12);
   form(c, tb.path(c), pink, 1.6, { d: 0.6, tex: (c) => { c.fillStyle = '#4a4552'; band(c, tb, 0, 0.13); for (let g = 0.2; g < 0.9; g += 0.08) { const i = Math.round(g * tb.N); line(c, [...tb.L[i], ...tb.R[i]], 0.5, '#d9879a'); } } });
   const pinkHand = (c, x, y, a, far) => { c.save(); c.translate(x, y); c.rotate(a); for (const s of [-1.1, 0, 1.1]) tube(c, [0.6, s * 0.8, 2.6, s * 1.3], 0.9, farC(pink, far), { lw: 1.6 }); c.restore(); };
@@ -1631,7 +1659,7 @@ DRAW.possum = (c, R, B, P, noBoard) => {
   eye(c, x + 4.8, y - 0.6, 1.6, { iris: null, pr: 0.62, lid: 0.42, lidRot: 0.32, lidC: '#d9d4dc' });
   line(c, [x + 2.4, y - 3.4, x + 7.2, y - 1.9], 1.3);                                                       // grumpy brow
   curve(c, x + 7.4, y + 3.8, x + 10, y + 2.6, x + 12.6, y + 3.6, 0.9);                                       // frown
-  if (bail) form(c, () => { c.beginPath(); c.moveTo(x + 9, y + 3.4); c.quadraticCurveTo(x + 9.6, y + 8, x + 11.4, y + 7.4); c.quadraticCurveTo(x + 11.6, y + 5, x + 11, y + 3.4); c.closePath(); }, '#f08b9c', 1, { d: 0.3 }); // playing dead
+  if (dead) form(c, () => { c.beginPath(); c.moveTo(x + 9, y + 3.4); c.quadraticCurveTo(x + 9.6, y + 8, x + 11.4, y + 7.4); c.quadraticCurveTo(x + 11.6, y + 5, x + 11, y + 3.4); c.closePath(); }, '#f08b9c', 1, { d: 0.3 }); // playing dead
   c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x + 9.2, y + 3.1); c.lineTo(x + 9.6, y + 4.4); c.lineTo(x + 10, y + 3); c.fill();
   for (const [dy, ex] of [[-1.6, -2.4], [0, 0], [1.2, 2]]) line(c, [x + 12, y + 1 + dy * 0.3, x + 17.6, y + dy + ex * 0.2], 0.45, '#5a5660');
   // backwards cap
@@ -1987,7 +2015,7 @@ DRAW.avocado = (c, R, B, P, noBoard) => {
   pear(0.84, 1)(); c.lineWidth = 0.9; c.strokeStyle = 'rgba(61,122,47,.6)'; c.stroke();
   // the glossy pit with its own little face (pops out in a bail)
   const bail = P.state === 'bail';
-  if (bail) form(c, E(c, bx + 0.6, by + 7.2, 6.2, 6), '#c9b07a', 1.2, { d: -1.4, sh: '#a88d5a' });
+  if (bail || P.hide === 'pit') form(c, E(c, bx + 0.6, by + 7.2, 6.2, 6), '#c9b07a', 1.2, { d: -1.4, sh: '#a88d5a' });
   else { form(c, E(c, bx + 0.6, by + 7.2, 6.2, 6), '#8a5a35', 1.7, { d: 1.6, hl: [bx + 3.6, by + 3.6, 1.8, 1.1, -0.5], hlc: '#c08a5a' });
   dot(c, bx - 1.4, by + 6, 0.8); dot(c, bx + 2.8, by + 5.8, 0.8); curve(c, bx - 1.2, by + 8.6, bx + 0.8, by + 10.4, bx + 3, by + 8.4, 1); }
   // face up top
@@ -2274,7 +2302,7 @@ DRAW.blob = (c, R, B, P, noBoard) => {
 // draw the board under a rider and return a function giving deck-top points (x along the deck)
 function deckPts(c, B, P, noBoard) {
   const ly = P.lift || 0;
-  if (!noBoard) { c.save(); c.translate(0, -7 - ly); c.rotate(P.rot); drawBoard(c, B, P.flip, P.spin || 0); c.restore(); }
+  if (!noBoard) { const o = P.bOff; c.save(); c.translate(o ? o[0] : 0, -7 - ly + (o ? o[1] : 0)); c.rotate(P.rot + (P.bRot || 0)); drawBoard(c, B, P.flip, P.spin || 0); c.restore(); } // bOff/bRot: a signature trick throws the board around
   const cs = Math.cos(P.rot), sn = Math.sin(P.rot);
   return (lx) => [lx * cs + 3.2 * sn, -7 - ly + lx * sn - 3.2 * cs];
 }
@@ -2346,6 +2374,241 @@ function drawProp(c, kind, R) {
   }
 }
 
+/* ---------- signature tricks (swipe down) ---------- */
+// Every rider has one. u runs 0..1 over the trick. An entry can have:
+//   dur        trick length vs the base 0.5 s
+//   pose(P,u)  pose tweaks: crouch, arm, flip, spin, feetUp, reach/reachB (hand targets), bOff/bRot (board thrown about), face, dead, hide
+//   body(u,P)  whole-body move [dx, dy, rot, sx, sy, pivotY]
+//   prop       drawn with the body, gets the ink outline       held  outlined, but not moved with the body
+//   under      behind the rider and board                       fx    on top, no outline
+//   on         in-game moments: [[u, (p, live) => ...]] for particles, popups and sounds
+const SIG = {};
+const seg = (u, a, b) => clamp((u - a) / (b - a), 0, 1);
+const sm = (x) => x * x * (3 - 2 * x);
+const hump = (u, a, b) => Math.sin(Math.PI * seg(u, a, b));   // 0 → 1 → 0 between a and b
+const fade = (u, a, b, c2, d) => Math.min(seg(u, a, b), 1 - seg(u, c2, d));
+
+const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+// where a point drawn in the body's own frame ends up after a signature body move
+function bpt(gb, x, y) { if (!gb) return [x, y]; const [bx, by, br, sx, sy, py = 28] = gb, X = x * sx, Y = (y + py) * sy, cs = Math.cos(br), sn = Math.sin(br); return [bx + X * cs - Y * sn, by - py + X * sn + Y * cs]; }
+function rays(c, x, y, r0, r1, n, rot, col, w) { c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); for (let i = 0; i < n; i++) { const a = rot + (i * TAU) / n; c.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0); c.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); } c.stroke(); c.restore(); }
+function ring(c, x, y, rx, ry, col, w, a) { if (a <= 0) return; c.save(); c.globalAlpha = a; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, TAU); c.lineWidth = w; c.strokeStyle = col; c.stroke(); c.restore(); }
+function heart(c, x, y, r, col) { c.beginPath(); c.moveTo(x, y + r); c.bezierCurveTo(x - r * 1.6, y - r * 0.2, x - r * 0.8, y - r * 1.4, x, y - r * 0.5); c.bezierCurveTo(x + r * 0.8, y - r * 1.4, x + r * 1.6, y - r * 0.2, x, y + r); c.fillStyle = col; c.fill(); c.lineWidth = 0.9; c.strokeStyle = OUT; c.stroke(); }
+function fish(c, x, y, a) { c.save(); c.translate(x, y); c.rotate(a);
+  form(c, () => { c.beginPath(); c.moveTo(-5, 0); c.lineTo(-9, -3.4); c.lineTo(-8.4, 0); c.lineTo(-9, 3.4); c.closePath(); }, '#ff9f43', 1.2, { d: 0.3 });
+  form(c, E(c, 0, 0, 6, 3.4), '#ffb347', 1.4, { d: 0.7, tex: (c) => { for (const x of [-2, 0.4]) curve(c, x, -2.6, x + 1.2, 0, x, 2.6, 0.6, '#e07a1f'); } });
+  dot(c, 3.4, -0.8, 0.9); dot(c, 3.7, -1.1, 0.3, '#fff'); curve(c, 5.2, 1, 5.8, 1.4, 5.4, 2, 0.6); c.restore(); }
+function phone(c, x, y, a) { c.save(); c.translate(x, y); c.rotate(a); form(c, RR(c, -2.6, -4.8, 5.2, 9.2, 1.3), '#ff5fa2', 1.2, { d: 0.5 }); dot(c, -0.8, -3, 0.9, '#2b2d42'); dot(c, 1, -3, 0.6, '#2b2d42'); c.restore(); }
+
+/* Rookie — Selfie Flip: double kickflip while snapping a selfie, peace sign up */
+SIG.rookie = {
+  k: (u) => fade(u, 0.06, 0.26, 0.8, 0.96),
+  pose(P, u) { const k = SIG.rookie.k(u); P.flip = 2 * TAU * sm(seg(u, 0.04, 0.86)); P.feetUp = 9 * hump(u, 0, 1); P.crouch = 0.42; P.reach = [21, -55, k]; P.reachB = [-9, -61, k]; P.face = null; },
+  prop(c, u) { const J = LASTJ; if (!J || SIG.rookie.k(u) < 0.6) return;
+    phone(c, J.hf[0] + 1.2, J.hf[1] - 3.4, 0.25);
+    c.save(); c.translate(J.hb[0], J.hb[1]); c.rotate(-0.5); for (const a of [-0.28, 0.22]) tube(c, [0, -1, Math.sin(a) * 5, -5.4], 1.5, '#f1c27d', { lw: 1.8 }); c.restore(); },
+  fx(c, u) { const J = LASTJ, f = 1 - seg(u, 0.46, 0.66); if (!J || u < 0.46 || f <= 0) return; const x = J.hf[0] + 1, y = J.hf[1] - 4;
+    c.save(); c.globalAlpha = f; const g = c.createRadialGradient(x, y, 0, x, y, 22); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.35, 'rgba(255,255,230,.7)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = g; c.fillRect(x - 24, y - 24, 48, 48); rays(c, x, y, 5, 13 + 8 * (1 - f), 8, 0.2, '#ffffff', 1.6); c.restore(); },
+  on: [[0.5, (p, live) => { if (live) { Sound.play('snap'); popup(p.x + 18, p.h + 100, 'SAY CHEESE!', '#fff3a0', 13); } }]],
+};
+
+/* Toast — Butter Side Down: flips upside down like dropped toast, butter dripping, then flips back */
+SIG.toast = {
+  body(u) { const r = Math.PI * sm(seg(u, 0.04, 0.34)) + Math.PI * sm(seg(u, 0.68, 0.96)), w = 0.1 * Math.sin(u * 42) * fade(u, 0.34, 0.4, 0.6, 0.68);
+    return [0, -20 * Math.sqrt(hump(u, 0, 1)), r + w, 1, 1, 30]; },
+  pose(P, u) { P.arm = 1; P.feetUp = 3; P.crouch = 0.3; P.face = u > 0.3 && u < 0.72 ? 'dizzy' : null; },
+  fx(c, u, P) { for (let i = 0; i < 4; i++) { const s = 0.36 + i * 0.07; if (u < s) continue;
+      const [x0, y0] = bpt(SIG.toast.body(s), 3 - i * 1.4, -51), age = (u - s) * 0.5, a = 1 - seg(age, 0.12, 0.2); if (a <= 0) continue;
+      c.save(); c.globalAlpha = a; c.translate(x0 - age * 30, y0 + 0.5 * 1400 * age * age); c.scale(1.4, 1.4); drawBit(c, { shape: 'drop', col: '#ffe27a' }, 0, 0); c.restore(); } },
+  on: [[0.4, (p, live) => { if (live) popup(p.x - 10, p.h + 100, 'uh-oh', '#ffe27a', 13); }]],
+};
+
+/* Avocado — Pit Stop: his pit pops out of his belly, bounces off the board and drops back in */
+SIG.avocado = {
+  pit(u, P) { const hx = P.lean * 0.4 + 0.6, hy = -33.8 + 7 * P.crouch, q = (a, b, c2, t) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * b + t * t * c2;
+    if (u < 0.54) { const t = seg(u, 0.1, 0.54); return [q(hx, 24, 15, t), q(hy, -100, -12.8, t)]; }
+    const t = seg(u, 0.54, 0.9); return [q(15, 16, hx, t), q(-12.8, -74, hy, t)]; },
+  pose(P, u) { P.hide = u > 0.1 && u < 0.9 ? 'pit' : null; P.arm = 0.5 + 0.5 * hump(u, 0.05, 0.95); P.spin = Math.PI * sm(seg(u, 0.12, 0.42)); P.feetUp = 6 * hump(u, 0.08, 0.48); },
+  prop(c, u, P) { if (u <= 0.1 || u >= 0.9) return; const [x, y] = SIG.avocado.pit(u, P), sq = hump(u, 0.5, 0.58);
+    c.save(); c.translate(x, y); c.scale(1 + 0.3 * sq, 1 - 0.3 * sq); c.rotate(u * 16); c.scale(1.1, 1.1); drawProp(c, 'pit', null); c.restore(); },
+  fx(c, u, P) { if (u > 0.53 && u < 0.62) { const a = 1 - seg(u, 0.53, 0.62); rays(c, 15, -8, 7, 11 + 5 * (1 - a), 6, -2.6, `rgba(255,255,255,${a})`, 1.4); } },
+  on: [[0.1, (p, live) => live && Sound.play('pop')], [0.54, (p, live) => { if (live) { Sound.play('boing'); popup(p.x + 20, p.h + 96, 'BOING!', '#c9e86b', 13); } }], [0.9, (p, live) => live && Sound.play('pop')]],
+};
+
+/* Possum — Playing Possum: flops on his back mid-air, X eyes, tongue out, a fly buzzing round... then springs back */
+SIG.possum = {
+  tip: (u) => sm(seg(u, 0.05, 0.2)) * (1 - sm(seg(u, 0.8, 0.94))),
+  body(u) { const k = SIG.possum.tip(u), tw = u > 0.5 && u < 0.56 ? 0.05 * Math.sin(u * 160) : 0, sp = 0.3 * Math.sin(Math.PI * seg(u, 0.8, 0.98)) * (u > 0.8 ? 1 : 0);
+    return [20 * k, 12 * k, -1.57 * k + tw - sp, 1, 1, 30]; },
+  pose(P, u) { P.dead = u > 0.16 && u < 0.84; if (P.dead) { const tw = u > 0.5 && u < 0.56 ? 2 * Math.sin(u * 200) : 0; P.crouch = 0; P.lean = -8; P.feetUp = 0; P.feet = [[20, -39 + tw], [25, -43]]; P.reach = [13, -50 - tw]; P.reachB = [10, -53]; } },
+  fx(c, u) { const a = fade(u, 0.24, 0.32, 0.78, 0.84); if (a <= 0) return; const t = u * 0.5, x = 4 + Math.cos(t * 26) * 12, y = -44 + Math.sin(t * 52) * 4;
+    c.save(); c.globalAlpha = a; c.setLineDash([1.2, 2]); c.beginPath(); for (let i = 1; i < 10; i++) { const tt = t - i * 0.012; c.lineTo(4 + Math.cos(tt * 26) * 12, -44 + Math.sin(tt * 52) * 4); } c.lineWidth = 0.8; c.strokeStyle = 'rgba(29,21,51,.5)'; c.stroke(); c.setLineDash([]);
+    const fl = Math.sin(t * 300) * 0.5 + 0.5; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(x + s * 1.4, y - 1.8, 1.6, 0.8 + fl * 0.6, s * 0.6, 0, TAU); c.fillStyle = 'rgba(220,240,255,.85)'; c.fill(); c.lineWidth = 0.5; c.strokeStyle = OUT; c.stroke(); }
+    dot(c, x, y, 1.4); c.restore(); },
+  on: [[0.26, (p, live) => { if (live) { Sound.play('buzz'); popup(p.x - 6, p.h + 96, 'R.I.P.?', '#e3dcef', 13); } }], [0.84, (p, live) => { if (live) { Sound.play('boing'); popup(p.x + 10, p.h + 100, 'JUST KIDDING!', '#9bf06b', 13); } }]],
+};
+
+/* Pizza — Dough Toss: whirls up off the board like tossed dough, flattening as it spins, flour everywhere */
+SIG.pizza = {
+  body(u) { const s = sm(seg(u, 0.08, 0.88)), h = hump(u, 0.02, 0.98); return [0, -26 * h, 2 * TAU * s, 1 + 0.2 * h, 1 - 0.14 * h, 36]; },
+  pose(P, u) { P.arm = 1; P.feetUp = 2; },
+  fx(c, u) { for (const [s, x] of [[0.04, 0], [0.88, 0]]) { const a = seg(u, s, s + 0.14); if (a <= 0 || a >= 1) continue;
+      c.save(); c.globalAlpha = 0.85 * (1 - a); c.fillStyle = '#ffffff'; for (let i = 0; i < 7; i++) { const an = Math.PI + (i / 6) * Math.PI, r = 6 + 16 * a; c.beginPath(); c.arc(x + Math.cos(an) * r, -8 + Math.sin(an) * r * 0.5, 3 + 3 * a, 0, TAU); c.fill(); } c.restore(); }
+    const h = hump(u, 0.12, 0.84); if (h > 0.05) { const y = -36 - 26 * hump(u, 0.02, 0.98); c.save(); c.globalAlpha = 0.8 * h; c.lineCap = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 2;
+      for (let i = 0; i < 2; i++) { const a0 = u * 40 + i * Math.PI; c.beginPath(); c.arc(0, y, 30, a0, a0 + 1.1); c.stroke(); } c.restore(); } },
+  on: [[0.06, (p, live) => { if (live) Sound.play('boing'); }], [0.4, (p, live) => { if (live) popup(p.x, p.h + 112, 'WHEEE!', '#ffd23f', 13); }]],
+};
+
+/* Pigeon — Flap Jack: flaps up off the deck and hovers while the board triple-kickflips underneath */
+SIG.pigeon = {
+  up: (u) => sm(seg(u, 0.03, 0.26)) * (1 - sm(seg(u, 0.8, 0.97))),
+  body(u) { const k = SIG.pigeon.up(u); return [0, -34 * k + 3 * Math.sin(u * 34) * k, -0.3 * k, 1, 1, 20]; },
+  pose(P, u) { P.flip = 3 * TAU * sm(seg(u, 0.16, 0.84)); P.bOff = [0, -5 * hump(u, 0.12, 0.88)]; P.arm = 1; P.feetUp = 1; },
+  fx(c, u) { for (let i = 0; i < 4; i++) { const s = 0.08 + i * 0.12; if (u < s) continue; const age = (u - s) * 0.5, a = 1 - seg(age, 0.14, 0.24); if (a <= 0) continue;
+      const x = -6 + 10 * rnd(i) - age * 40 + Math.sin(age * 22 + i) * 4, y = -40 - 28 * SIG.pigeon.up(s) + age * 70;
+      c.save(); c.globalAlpha = a; drawBit(c, { shape: 'feather', col: i % 2 ? '#c9c4d6' : '#8d86a3', r: Math.sin(age * 14 + i) }, x, y); c.restore(); }
+    const k = SIG.pigeon.up(u); if (k > 0.3) { c.save(); c.globalAlpha = 0.6 * k; for (const x of [-8, 0, 8]) line(c, [x, -14 - 22 * k, x + 2, -8 - 22 * k + 3 * Math.sin(u * 60 + x)], 1.4, '#ffffff'); c.restore(); } },
+  on: [[0.28, (p, live) => { if (live) { Sound.play('coo'); popup(p.x + 12, p.h + 104, 'COO!', '#e3dcef', 13); } }]],
+};
+
+/* Alien — Abduction: floats up and beams his own board into a tractor beam, spinning, then drops back on */
+SIG.alien = {
+  up: (u) => sm(seg(u, 0.04, 0.28)) * (1 - sm(seg(u, 0.78, 0.96))),
+  body(u) { const k = SIG.alien.up(u); return [0, -32 * k + 1.6 * Math.sin(u * 22) * k, 0.04 * Math.sin(u * 11) * k, 1, 1, 30]; },
+  pose(P, u) { const k = SIG.alien.up(u); P.bOff = [0, -13 * k]; P.spin = 2 * TAU * sm(seg(u, 0.16, 0.84)); P.bRot = 0.22 * Math.sin(u * 17) * k; P.arm = 1; P.feetUp = 0; },
+  under(c, u) { const k = SIG.alien.up(u); if (k < 0.05) return; const yt = -12 - 32 * k, yb = 4 - 13 * k;
+    c.save(); c.globalAlpha = 0.8 * k; c.beginPath(); c.moveTo(-7, yt); c.lineTo(7, yt); c.lineTo(26, yb); c.lineTo(-26, yb); c.closePath();
+    const g = c.createLinearGradient(0, yt, 0, yb); g.addColorStop(0, 'rgba(140,255,190,.95)'); g.addColorStop(1, 'rgba(140,255,190,.15)'); c.fillStyle = g; c.fill(); c.clip();
+    c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 1.4; for (let i = 0; i < 4; i++) { const y = yb - (((u * 3 + i / 4) % 1) * (yb - yt)); c.beginPath(); c.moveTo(-30, y); c.lineTo(30, y); c.stroke(); } c.restore();
+    c.save(); c.globalAlpha = 0.9 * k; line(c, [-7, yt, -26, yb], 1.6, '#c8ffe0'); line(c, [7, yt, 26, yb], 1.6, '#c8ffe0'); c.restore(); },
+  fx(c, u) { const k = SIG.alien.up(u); if (k < 0.2) return; c.save(); c.globalAlpha = k; for (let i = 0; i < 5; i++) { const y = -2 - 13 * k - ((u * 2.4 + i / 5) % 1) * 26 * k, x = (rnd(i) - 0.5) * 22 * (1 - (y + 10) / -40);
+      drawBit(c, { shape: 'sparkle', col: i % 2 ? '#ffffff' : '#7affc4', r: u * 8 + i }, x, y); } c.restore(); },
+  on: [[0.08, (p, live) => live && Sound.play('beam')], [0.36, (p, live) => { if (live) popup(p.x + 14, p.h + 112, 'BEEP BOOP!', '#7affc4', 13); }]],
+};
+
+/* Shiba — Tail Chaser: spins round and round after his own tail, board and all */
+SIG.shiba = {
+  a: (u) => 3 * TAU * sm(seg(u, 0.07, 0.9)),
+  body(u) { const c2 = Math.cos(SIG.shiba.a(u)); return [0, -6 * hump(u, 0, 1), 0.1 * Math.sin(SIG.shiba.a(u) * 2), Math.abs(c2) < 0.1 ? (c2 < 0 ? -0.1 : 0.1) : c2, 1, 20]; },
+  pose(P, u) { P.spin = SIG.shiba.a(u); P.feetUp = 2; P.arm = 1; },
+  fx(c, u) { const h = hump(u, 0.08, 0.9); if (h < 0.05) return; c.save(); c.globalAlpha = 0.75 * h; c.lineCap = 'round'; c.strokeStyle = '#ffffff'; c.lineWidth = 2;
+    for (let i = 0; i < 3; i++) { const a0 = -SIG.shiba.a(u) * 0.8 + (i * TAU) / 3; c.beginPath(); c.ellipse(0, -22 - 6 * hump(u, 0, 1), 30, 11, 0, a0, a0 + 1.3); c.stroke(); }
+    c.fillStyle = 'rgba(255,255,255,.7)'; for (let i = 0; i < 5; i++) { const a = u * 30 + i * 1.3; c.beginPath(); c.arc(Math.cos(a) * 26, -2 + Math.sin(a) * 3, 2.4 + rnd(i) * 2, 0, TAU); c.fill(); } c.restore(); },
+  on: [[0.1, (p, live) => { if (live) { Sound.play('woof'); popup(p.x + 10, p.h + 96, 'BORK!', '#ffb347', 14); } }], [0.86, (p, live) => { if (live) popup(p.x - 12, p.h + 104, '...huh?', '#e3dcef', 12); }]],
+};
+
+/* Red Panda — Bass Drop: drops the beat, flips onto his head and headspins on the deck */
+SIG.redpanda = {
+  flip: (u) => Math.PI * sm(seg(u, 0.04, 0.26)) + Math.PI * sm(seg(u, 0.8, 0.97)),
+  spin: (u) => 3 * TAU * sm(seg(u, 0.26, 0.8)),
+  body(u) { const c2 = Math.cos(SIG.redpanda.spin(u)); return [0, -4 * hump(u, 0, 0.3) - 4 * hump(u, 0.75, 1), SIG.redpanda.flip(u), Math.abs(c2) < 0.12 ? (c2 < 0 ? -0.12 : 0.12) : c2, 1, 31]; },
+  pose(P, u) { P.arm = 1; P.crouch = 0.3; P.feetUp = 0; P.bOff = [0, -1.6 * Math.abs(Math.sin(u * 40)) * fade(u, 0.26, 0.3, 0.76, 0.8)]; },
+  fx(c, u) { const k = fade(u, 0.24, 0.3, 0.76, 0.82); if (k <= 0) return;
+    for (let i = 0; i < 3; i++) { const q = (u * 5 + i / 3) % 1; ring(c, 0, -14, 10 + 26 * q, 4 + 9 * q, '#ff5fa2', 2, k * (1 - q)); }
+    for (let i = 0; i < 4; i++) { const q = (u * 2.2 + i / 4) % 1; c.save(); c.globalAlpha = k * Math.sin(q * Math.PI); drawBit(c, { shape: 'note', col: i % 2 ? '#ff5fa2' : '#ffd23f', r: Math.sin(q * 6) * 0.3 }, (i - 1.5) * 14 + Math.sin(q * 8) * 3, -20 - q * 34); c.restore(); } },
+  on: [[0.05, (p, live) => { if (live) { Sound.play('drop'); popup(p.x, p.h + 104, 'DROP THE BEAT!', '#ff5fa2', 13); } }]],
+};
+
+/* Rooster — Rise and Shine: superhero dive pose, cape streaming, a sun rising behind, one huge crow */
+SIG.rooster = {
+  k: (u) => sm(seg(u, 0.05, 0.26)) * (1 - sm(seg(u, 0.8, 0.96))),
+  body(u) { const k = SIG.rooster.k(u); return [4 * k, -16 * k, 1.3 * k, 1, 1, 26]; },
+  pose(P, u) { P.arm = u > 0.28 && u < 0.72 ? 1 : 0.4; P.feetUp = 4 * SIG.rooster.k(u); },
+  under(c, u) { const k = fade(u, 0.08, 0.3, 0.72, 0.95); if (k <= 0) return; const x = -14, y = -34, r = 8 + 11 * k;
+    c.save(); c.globalAlpha = 0.9 * k; rays(c, x, y, r + 4, r + 15, 12, u * 3, '#ffd23f', 3);
+    const g = c.createRadialGradient(x, y, 2, x, y, r); g.addColorStop(0, '#fff6b0'); g.addColorStop(1, '#ffb347'); c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = g; c.fill(); c.restore(); },
+  fx(c, u) { const k = fade(u, 0.28, 0.34, 0.62, 0.72); if (k <= 0) return; const [x, y] = bpt(SIG.rooster.body(u), 14, -47);
+    for (let i = 0; i < 3; i++) { const q = (u * 4 + i / 3) % 1, r = 5 + 20 * q; c.save(); c.globalAlpha = k * (1 - q); c.beginPath(); c.arc(x, y, r, -0.9, 0.9); c.lineWidth = 2.2; c.strokeStyle = '#ffffff'; c.lineCap = 'round'; c.stroke(); c.restore(); } },
+  on: [[0.3, (p, live) => { if (live) { Sound.play('crow'); Native.buzz('MEDIUM'); popup(p.x + 8, p.h + 104, 'COCK-A-DOODLE-DOO!', '#ffd23f', 14); } }]],
+};
+
+/* Cactus — Free Hugs: throws his arms wide for a big hug... and fires needles in every direction */
+SIG.cactus = {
+  body(u) { const h = hump(u, 0.12, 0.88); return [0, -4 * h, 0.1 * Math.sin(u * 30) * hump(u, 0.3, 0.55), 1 + 0.12 * h, 1 + 0.06 * h, 30]; },
+  pose(P, u) { P.arm = 0.3 + 0.7 * hump(u, 0.04, 0.96); P.spin = Math.PI * sm(seg(u, 0.1, 0.5)); },
+  fx(c, u) { const q = seg(u, 0.28, 0.92); if (q > 0 && q < 1) { c.save(); c.globalAlpha = 1 - seg(q, 0.6, 1); c.lineCap = 'round';
+      for (let i = 0; i < 18; i++) { const a = (i / 18) * TAU + 0.15 * rnd(i), d = 12 + 120 * q * (0.75 + 0.5 * rnd(i + 9)), x = Math.cos(a) * d, y = -36 + Math.sin(a) * d * 0.8;
+        line(c, [x, y, x + Math.cos(a) * 6, y + Math.sin(a) * 6 * 0.8], 2.6, OUT); line(c, [x, y, x + Math.cos(a) * 6, y + Math.sin(a) * 6 * 0.8], 1.2, '#f4f1d0'); } c.restore(); }
+    for (let i = 0; i < 3; i++) { const q2 = seg(u, 0.34 + i * 0.1, 0.84 + i * 0.05); if (q2 <= 0 || q2 >= 1) continue; c.save(); c.globalAlpha = Math.sin(q2 * Math.PI); heart(c, (i - 1) * 12 + Math.sin(q2 * 9) * 2, -56 - q2 * 22, 2.6, '#ff6fa8'); c.restore(); } },
+  on: [[0.3, (p, live) => { if (live) { Sound.play('needles'); popup(p.x + 6, p.h + 104, 'OOPS!', '#ff8ad8', 14); } }]],
+};
+
+/* Sloth — Coffee Break: leans way back mid-air for a slow sip, board turning lazily underneath */
+SIG.sloth = {
+  dur: 1.12,
+  k: (u) => sm(seg(u, 0.05, 0.28)) * (1 - sm(seg(u, 0.84, 0.98))),
+  body(u) { const k = SIG.sloth.k(u); return [-3 * k, -5 * k, -0.8 * k, 1, 1, 20]; },
+  pose(P, u) { const k = SIG.sloth.k(u); P.spin = Math.PI * sm(seg(u, 0.12, 0.92)); P.feetUp = 7 * k; P.crouch = 0.38; P.arm = 0.25; P.reach = [11, -63, k]; P.face = u > 0.4 && u < 0.7 ? 'sleepy' : null; },
+  prop(c, u) { const J = LASTJ, k = SIG.sloth.k(u); if (!J || k < 0.5) return; const [mx, my] = J.hf, tilt = -0.5 - 0.6 * hump(u, 0.36, 0.7);
+    c.save(); c.translate(mx + 1, my); c.rotate(tilt); c.scale(1.35, 1.35); form(c, RR(c, -2.4, -3.2, 5.2, 6.4, 1.2), '#f4f1ea', 1.3, { d: 0.6, tex: (c) => { c.fillStyle = '#ff7a59'; c.fillRect(-2.4, -0.8, 5.2, 1.4); } });
+    c.beginPath(); c.arc(3, 0, 1.7, -1.2, 1.2); c.lineWidth = 1.2; c.strokeStyle = OUT; c.stroke(); c.restore(); },
+  fx(c, u) { const k = SIG.sloth.k(u); if (k < 0.5) return; const [x, y] = bpt(SIG.sloth.body(u), 11, -70);
+    c.save(); for (let i = 0; i < 3; i++) { const q = (u * 2 + i / 3) % 1; c.globalAlpha = 0.75 * Math.sin(q * Math.PI) * k; curve(c, x + i * 2 - 2, y - q * 10, x + i * 2 + 1, y - 4 - q * 10, x + i * 2 - 1.4, y - 8 - q * 10, 1.1, '#ffffff'); } c.restore(); },
+  on: [[0.36, (p, live) => live && Sound.play('sip')], [0.6, (p, live) => { if (live) popup(p.x - 14, p.h + 104, 'ahh...', '#ffe0c2', 13); }]],
+};
+
+/* Gator — Death Roll: board and all, rolled over twice like a gator in a river. CHOMP. */
+SIG.gator = {
+  a: (u) => 2 * TAU * sm(seg(u, 0.05, 0.88)),
+  body(u) { const c2 = Math.cos(SIG.gator.a(u)); return [0, -4 * hump(u, 0, 1), 0, 1, Math.abs(c2) < 0.06 ? (c2 < 0 ? -0.06 : 0.06) : c2, 26]; },
+  pose(P, u) { const a = SIG.gator.a(u); P.flip = a; P.bOff = [0, 19 * (Math.cos(a) - 1) - 4 * hump(u, 0, 1)]; P.feetUp = 0; P.crouch = 0.6; P.arm = 0.35; },
+  fx(c, u) { const h = hump(u, 0.06, 0.88); if (h > 0.1) { c.save(); c.globalAlpha = 0.8 * h; c.lineCap = 'round'; c.strokeStyle = '#ffffff'; c.lineWidth = 2;
+      for (const s of [-1, 1]) { c.beginPath(); c.ellipse(0, -30, 36, 10, 0, s > 0 ? 0.3 : Math.PI + 0.3, s > 0 ? 1.6 : Math.PI + 1.6); c.stroke(); }
+      for (let i = 0; i < 4; i++) { const y = -60 + i * 16 + 4 * rnd(i), x = -38 - ((u * 3 + rnd(i + 4)) % 1) * 20; line(c, [x, y, x - 14, y], 1.6, '#ffffff'); } c.restore(); }
+    const ch = hump(u, 0.86, 1); if (ch > 0) { c.save(); c.globalAlpha = ch; rays(c, 30, -40, 6, 12, 5, -0.9, '#ffffff', 2); c.restore(); } },
+  on: [[0.05, (p, live) => live && Sound.play('launch')], [0.88, (p, live) => { if (live) { Sound.play('chomp'); Native.buzz('MEDIUM'); popup(p.x + 18, p.h + 100, 'CHOMP!', '#7cf06b', 15); } }]],
+};
+
+/* Octopus — Eight-Arm Juggle: tosses his board overhead and juggles it with a spare sneaker and a fish */
+SIG.octopus = {
+  pose(P, u) { const h = hump(u, 0.06, 0.92); P.bOff = [3 * h, -86 * h * (1 - 0.15 * h)]; P.bRot = -2 * TAU * sm(seg(u, 0.06, 0.92)); P.arm = 1; P.feetUp = 2; },
+  body(u) { return [0, -5 * hump(u, 0, 1), 0.06 * Math.sin(u * 20), 1, 1, 30]; },
+  held(c, u) { const arc = (q, x0, x1, top) => [x0 + (x1 - x0) * q, -30 - top * 4 * q * (1 - q)];
+    for (const [s, e, x0, x1, top, kind] of [[0.12, 0.52, -16, 14, 50, 0], [0.48, 0.88, 16, -14, 46, 0], [0.26, 0.72, 14, -16, 62, 1]]) { const q = seg(u, s, e); if (q <= 0 || q >= 1) continue;
+      const [x, y] = arc(q, x0, x1, top); c.save(); c.translate(x, y); c.rotate(q * 9 * (kind ? -1 : 1));
+      if (kind) fish(c, 0, 0, 0); else { c.translate(-1.5, 4); c.scale(0.8, 0.8); SHOES.high('#ffd23f', '#ffffff')(c, false); } c.restore(); } },
+  fx(c, u) { const q = seg(u, 0.88, 1); if (q <= 0 || q >= 1) return; c.save(); c.globalAlpha = 0.85 * (1 - q); c.fillStyle = '#2a1f4a';
+    for (let i = 0; i < 6; i++) { const a = Math.PI * (0.9 + 0.7 * rnd(i)), d = 6 + 18 * q; c.beginPath(); c.arc(-10 + Math.cos(a) * d, -14 + Math.sin(a) * d * 0.5, 3 + 4 * q * rnd(i + 3), 0, TAU); c.fill(); } c.restore(); },
+  on: [[0.06, (p, live) => live && Sound.play('boing')], [0.5, (p, live) => { if (live) popup(p.x + 10, p.h + 136, 'JUGGLE!', '#c2a3ff', 13); }], [0.88, (p, live) => { if (live) { Sound.play('pop'); bits(p.x - 10, p.h + 14, 6, 'ink', ['#2a1f4a', '#4a3a7a'], 90, 0.45, 100); } }]],
+};
+
+/* Raccoon King — Royal Wave: sits on his board like a throne and waves while gold coins rain down */
+SIG.raccoon = {
+  k: (u) => fade(u, 0.04, 0.2, 0.84, 0.97),
+  body(u) { return [0, 3 * SIG.raccoon.k(u), -0.05 * SIG.raccoon.k(u), 1, 1, 30]; },
+  pose(P, u) { const k = SIG.raccoon.k(u), w = Math.sin(u * 44); P.crouch = 0.5 + 0.5 * k; P.spin = TAU * sm(seg(u, 0.08, 0.92)); P.feetUp = 0; P.reach = [12 + 5 * w, -57 + 2 * Math.abs(w), k]; },
+  fx(c, u) { const k = fade(u, 0.06, 0.16, 0.86, 0.98); if (k <= 0) return; c.save(); c.globalAlpha = k;
+    const J = LASTJ; if (J) { c.lineCap = 'round'; c.strokeStyle = '#ffffff'; c.lineWidth = 1.6; for (const s of [-1, 1]) { c.beginPath(); c.arc(J.hf[0] - 2, J.hf[1] + 6, 13, -Math.PI / 2 + s * 0.45, -Math.PI / 2 + s * 0.85, s < 0); c.stroke(); } }
+    for (let i = 0; i < 10; i++) { const s = rnd(i) * 0.5, q = seg(u, s, s + 0.5); if (q <= 0 || q >= 1) continue; const x = -34 + 68 * rnd(i + 20), y = -100 + q * 96;
+      if (i % 3) drawBit(c, { shape: 'coin', r: q * 20 + i }, x, y); else drawBit(c, { shape: 'sparkle', col: '#fff6b0', r: q * 8 }, x, y); } c.restore(); },
+  on: [[0.12, (p, live) => { if (live) { Sound.play('buy'); popup(p.x - 8, p.h + 108, 'ALL HAIL!', '#ffd23f', 14); } }]],
+};
+
+/* Blobfish — Belly Flop: flops face-first onto the board — SPLAT — then wobbles back into shape */
+SIG.blob = {
+  body(u) { const fall = sm(seg(u, 0.04, 0.36)), back = seg(u, 0.56, 0.86), sp = hump(u, 0.36, 0.6), dec = Math.max(0, 1 - seg(u, 0.56, 1)), j = Math.sin(u * 70) * 0.14 * dec * (u > 0.56 ? 1 : 0);
+    return [5 * fall * (1 - sm(back)), -3 * hump(u, 0, 1), 1.42 * fall * (1 - sm(back)) - 0.2 * Math.sin(Math.PI * back), (1 - 0.42 * sp) * (1 + j), (1 + 0.28 * sp) * (1 - j), 8]; },
+  pose(P, u) { P.arm = 1; P.feetUp = 0; P.face = u > 0.38 && u < 0.6 ? 'dizzy' : null; },
+  fx(c, u) { const q = seg(u, 0.38, 0.7); if (q <= 0 || q >= 1) return; c.save(); c.globalAlpha = 1 - q * q;
+    for (let i = 0; i < 9; i++) { const a = -Math.PI * (0.12 + 0.76 * (i / 8)), v = 50 + 40 * rnd(i), t = q * 0.32, x = 18 + Math.cos(a) * v * t * 1.6, y = -14 + Math.sin(a) * v * t + 0.5 * 500 * t * t;
+      c.save(); c.translate(x, y); c.scale(1.3, 1.3); drawBit(c, { shape: 'drop', col: '#7fd4ff', r: a + Math.PI / 2 }, 0, 0); c.restore(); }
+    ring(c, 18, -10, 8 + 26 * q, 3 + 7 * q, '#bfeaff', 2.2, 1 - q); c.restore(); },
+  on: [[0.4, (p, live) => { if (live) { Sound.play('splat'); Native.buzz('MEDIUM'); popup(p.x + 20, p.h + 92, 'SPLAT!', '#7fd4ff', 15); } }]],
+};
+
+/* Hawk — Dive Bomb: soars up with a screech, folds its wings and nose-dives back onto the deck */
+SIG.hawk = {
+  body(u) { const up = sm(seg(u, 0.02, 0.32)), dv = seg(u, 0.5, 0.86), fl = sm(seg(u, 0.84, 1)), r = 2.1 * sm(seg(u, 0.44, 0.6)) * (1 - fl);
+    return [4 * Math.sin(Math.PI * dv), -36 * up * (1 - dv * dv), r, 1, 1, 30]; },
+  pose(P, u) { const dive = u > 0.46 && u < 0.84; P.arm = dive ? 0.05 : 1; P.feetUp = dive ? 0 : 3; P.crouch = dive ? 0.2 : 0.5; },
+  fx(c, u) { const up = hump(u, 0.02, 0.36); if (up > 0.1) { c.save(); c.globalAlpha = up; for (const s of [-1, 1]) { const x = s * 22; curve(c, x, -20, x + s * 6, -14, x, -6, 1.8, '#ffffff'); } c.restore(); }
+    const dv = hump(u, 0.52, 0.86); if (dv > 0.1) { const [x, y] = bpt(SIG.hawk.body(u), 0, -40); c.save(); c.globalAlpha = dv;
+      for (let i = 0; i < 5; i++) { const ox = (i - 2) * 7, oy = y - 30 - 10 * rnd(i) - ((u * 4 + rnd(i + 3)) % 1) * 12; line(c, [x + ox, oy, x + ox + 2, oy - 16], 1.6, '#ffffff'); } c.restore(); } },
+  on: [[0.34, (p, live) => { if (live) { Sound.play('skree'); popup(p.x - 6, p.h + 128, 'SKREEE!', '#ffd23f', 14); } }], [0.55, (p, live) => live && Sound.play('launch')],
+    [0.9, (p, live) => { if (live) bits(p.x, p.h + 14, 5, 'feather', ['#a8703f', '#f6efe0'], 90, 0.7); }]],
+};
+
 /* ---------- the wrapper every frame goes through ---------- */
 // idle loops (roster animations.idle.loop): body offset/rotation/scale around the feet, u in radians
 const IDLE = {
@@ -2368,17 +2631,18 @@ const IDLE = {
   perch: (u) => [0, 0, 0.02 * Math.sin(u), 1, 1 + 0.015 * Math.sin(2 * u)],
 };
 // bold ink outline around the rider's whole silhouette, so every character reads at small sizes
-const HALO = { on: true, r: 1.05, a: null, b: null };
+const HALO = { on: true, r: 1.05, a: null, b: null, big: false };
 function halo(c, fn) {
   const m = c.getTransform(), sc = Math.hypot(m.a, m.b) || 1, upright = Math.abs(m.b) < 1e-6 && Math.abs(m.c) < 1e-6;
   // a tight box around an upright rider (most frames); a big square only when tumbling in a bail
-  const L = Math.ceil((upright ? 62 : 96) * sc), T = Math.ceil((upright ? 102 : 96) * sc), W = L * 2, H = T + Math.ceil((upright ? 22 : 96) * sc);
+  const big = HALO.big; // signature tricks move the body a long way from the board
+  const L = Math.ceil((upright && !big ? 62 : 96) * sc), T = Math.ceil((upright ? (big ? 150 : 102) : 96) * sc), W = L * 2, H = T + Math.ceil((upright ? (big ? 50 : 22) : 96) * sc);
   if (W * H > 5e6 || typeof document === 'undefined') { c.save(); fn(c); c.restore(); return [0, 0]; }
   for (const k of ['a', 'b']) { if (!HALO[k]) HALO[k] = document.createElement('canvas'); const cv = HALO[k]; if (cv.width < W + 4 || cv.height < H + 4) { cv.width = Math.max(cv.width, W + 4); cv.height = Math.max(cv.height, H + 4); } }
   const A = HALO.a, g = A.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W + 3, H + 3); // a margin, so edge sampling never picks up old frames
   g.setTransform(m.a, m.b, m.c, m.d, L, T); fn(g);
   // the outline: the rider stamped 8 ways into a (half-size on dense screens) canvas, tinted ink, drawn once under the rider
-  const k = sc > 2.6 ? 0.5 : 1, w2 = Math.round(W * k), h2 = Math.round(H * k), r = HALO.r * sc * k, Bc = HALO.b, h = Bc.getContext('2d');
+  const k = sc > 2.6 || big ? 0.5 : 1, w2 = Math.round(W * k), h2 = Math.round(H * k), r = HALO.r * sc * k, Bc = HALO.b, h = Bc.getContext('2d');
   h.setTransform(1, 0, 0, 1, 0, 0); h.globalCompositeOperation = 'source-over'; h.clearRect(0, 0, w2 + 4, h2 + 4);
   for (let i = 0; i < 8; i++) { const an = (i * Math.PI) / 4; h.drawImage(A, 0, 0, W, H, Math.cos(an) * r, Math.sin(an) * r, w2, h2); }
   h.globalCompositeOperation = 'source-in'; h.fillStyle = OUT; h.fillRect(0, 0, w2 + 4, h2 + 4); h.globalCompositeOperation = 'source-over';
@@ -2389,25 +2653,31 @@ function halo(c, fn) {
   c.restore();
   return [ox, oy];
 }
-// P: { crouch, rot, flip, arm, lean, push, feetUp, state, land, tu, speed, zoom, spin?, grab?, lift? }
+// P: { crouch, rot, flip, arm, lean, push, feetUp, state, land, tu, speed, zoom, spin?, grab?, lift?, sig?, reach?, bOff?, bRot?, face?, dead?, hide? }
 function drawSkater(c, R, B, P, noBoard) {
   const A = R.animations, st = P.state || 'cruise', t = now(), ly = P.lift || 0;
+  const G = P.sig ? SIG[P.sig] : null, u = P.tu || 0, gb = G && G.body ? G.body(u, P) : null;
+  if (G && G.under) { c.save(); G.under(c, u, P); c.restore(); }   // behind everything (sun rays, beams)
   deckPts(c, B, P, noBoard);                          // the board is drawn once, outside the body's squash/stretch
   let dx = 0, dy = 0, rot = 0, sx = 1, sy = 1;
   if (st === 'idle') [dx, dy, rot, sx, sy] = (IDLE[A.idle.loop] || IDLE.breathe)(t * A.idle.rate * TAU);
   if (P.land > 0) { const q = A.land.squash, l = P.land, k = l > 0.35 ? q * Math.pow((l - 0.35) / 0.65, 1.2) : -q * 0.35 * Math.sin((Math.PI * l) / 0.35); sx *= 1 + k * 0.7; sy *= 1 - k; }
-  if (st === 'trick' && A.trick.stretch) { const k = A.trick.stretch * Math.sin(Math.PI * (P.tu || 0)); sy *= 1 + k; sx *= 1 - k * 0.5; }
-  if ((st === 'air' || st === 'trick') && A.air.fx === 'stretch') { sy *= 1.07; sx *= 0.95; }
+  if (st === 'trick' && A.trick.stretch && !G) { const k = A.trick.stretch * Math.sin(Math.PI * (P.tu || 0)); sy *= 1 + k; sx *= 1 - k * 0.5; }
+  if ((st === 'air' || st === 'trick') && A.air.fx === 'stretch' && !G) { sy *= 1.07; sx *= 0.95; }
   const body = (g) => {
+    if (G && G.held) { g.save(); G.held(g, u, P); g.restore(); }   // outlined props that don't move with the body (juggled things)
+    if (gb) { const [bx, by, br, bsx, bsy, py = 28] = gb; g.translate(bx, by - py - ly); g.rotate(br); g.scale(bsx, bsy); g.translate(0, py + ly); }
     g.translate(dx, dy - 10 - ly); g.rotate(rot); g.scale(sx, sy); g.translate(0, 10 + ly);
-    FACE.mode = st === 'bail' ? A.bail.face : null; FACE.t = t;
-    try { (DRAW[R.id] || DRAW.rookie)(g, R, B, P, true); } finally { FACE.mode = null; }
+    FACE.mode = st === 'bail' || P.dead ? A.bail.face : P.face || null; FACE.t = t;
+    try { (DRAW[R.id] || DRAW.rookie)(g, R, B, P, true); if (G && G.prop) G.prop(g, u, P); } finally { FACE.mode = null; }
   };
-  if (!HALO.on) { FX.posts = null; c.save(); body(c); c.restore(); return; }
-  FX.posts = [];
+  const top = () => { if (G && G.fx) { c.save(); G.fx(c, u, P); c.restore(); } };   // glows, flashes, motion lines: no outline
+  if (!HALO.on) { FX.posts = null; c.save(); body(c); c.restore(); top(); return; }
+  FX.posts = []; HALO.big = !!G;
   let off;
-  try { off = halo(c, body); } finally { const q = FX.posts; FX.posts = null;
+  try { off = halo(c, body); } finally { const q = FX.posts; FX.posts = null; HALO.big = false;
     if (off) for (const [m, fn] of q) { c.save(); c.setTransform(m.a, m.b, m.c, m.d, m.e + off[0], m.f + off[1]); fn(c); c.restore(); } }
+  top();
 }
 
 /* =============================== HAWK =============================== */
@@ -2509,6 +2779,7 @@ function pose(p, R) {
         else if (T.id === 'kickflip' || T.id === 'heelflip') { P.flip = u * TAU; P.feetUp = 7 * sw; P.crouch = 0.55; }
         else if (T.id === 'shove') { P.spin = u * Math.PI; P.feetUp = 6 * sw; P.crouch = 0.5; }
         else if (T.id === 'tre') { P.spin = u * TAU; P.flip = u * TAU; P.feetUp = 9 * sw; P.crouch = 0.6; }
+        else if (T.id === 'sig') { P.sig = R.id; P.crouch = 0.5; P.feetUp = 5 * sw; const G = SIG[R.id]; if (G && G.pose) G.pose(P, u); }
       }
     }
   }
@@ -2657,18 +2928,26 @@ function startTrick(id) {
   if (S.trick && S.trick.t > 0.1) { S.nextTrick = id; return true; } // chain it right after the current trick
   const fakie = S.facing < 0;
   if (id === 'spinL' || id === 'spinR') S.trick = { id: 'spin', dir: id === 'spinL' ? -1 : 1, a: 0, halves: 1, t: 0, fakie };
-  else S.trick = { id, t: 0, dur: TRICKS[id].dur * (S.mods ? S.mods.trickDur : 1), fakie };
-  if (S.mode === 'play') Sound.play('trick');
+  else S.trick = { id, t: 0, dur: TRICKS[id].dur * (id === 'sig' ? sigOf(curRider()).dur || 1 : 1) * (S.mods ? S.mods.trickDur : 1), fakie, beat: 0 };
+  if (S.mode === 'play') Sound.play(id === 'sig' ? 'sig' : 'trick');
   return true;
 }
 // advance the current trick; returns true when it has finished
 function stepTrick(T, dt) {
   T.t += dt;
+  if (T.id === 'sig') sigBeats(T);
   if (T.id !== 'spin') return T.t >= T.dur;
   T.a += (SPIN_RATE / (S.mods ? S.mods.trickDur : 1)) * dt;
   if (T.halves === 1 && T.a >= Math.PI) { if (S.spinHold != null) T.halves = 2; else { T.a = Math.PI; return true; } }
   if (T.halves === 2 && T.a >= TAU) { T.a = TAU; return true; }
   return false;
+}
+// a signature trick's in-game moments (particles, popups, sounds): SIG[id].on = [[u, fn(p, live)], ...]
+const sigOf = (R) => SIG[R.id] || {};
+function sigBeats(T) {
+  const on = sigOf(curRider()).on; if (!on || !S.p) return;
+  const u = clamp(T.t / T.dur, 0, 1), live = S.mode === 'play';
+  while (T.beat < on.length && on[T.beat][0] <= u) { if (S.mode === 'play' || S.mode === 'title') on[T.beat][1](S.p, live); T.beat++; }
 }
 function endTrick(T, clean) {
   let key, label;
@@ -2677,7 +2956,7 @@ function endTrick(T, clean) {
     if (halves % 2) S.facing *= -1; // an odd number of half-turns leaves him riding the other way
     key = T.halves === 2 ? 's360' : 's180';
     label = `${T.halves === 2 ? 360 : 180} ${T.dir < 0 ? 'left' : 'right'}`;
-  } else { key = T.id; label = TRICKS[key].name; }
+  } else { key = T.id; label = key === 'sig' ? curRider().signature.name : TRICKS[key].name; }
   if (T.fakie) label = 'Fakie ' + label;
   if (S.mode !== 'play') return;
   const d = TRICKS[key], p = S.p, M = S.mods, perk = M.perk;
@@ -2691,8 +2970,8 @@ function endTrick(T, clean) {
     popup(p.x, p.h + 64, label.toUpperCase() + '!', d.col, 16);
     if (S.airTricks >= 2) { pts += 200 * (S.airTricks - 1) * (perk === 'eight-arms' ? 2 : 1); popup(p.x + 14, p.h + 88, `COMBO x${S.airTricks}`, '#ff6a2a', 18); Sound.play('combo'); }
     if (perk === 'royal-flourish') { S.coins++; $('#coinN').textContent = S.coins; burst(p.x, p.h + 40, 4, '#f2c230', 90, 0.4, 0, 3); }
-    const fresh = [key, T.fakie ? 'fakie' : null].filter((k) => k && !Save.d.tricks[k]);
-    if (fresh.length) { fresh.forEach((k) => (Save.d.tricks[k] = true)); Save.save(); S.coins += 50 * fresh.length; $('#coinN').textContent = S.coins; popup(p.x - 6, p.h + 112, `NEW ${fresh.includes('fakie') && fresh.length === 1 ? 'FAKIE TRICK' : 'TRICK'} +${50 * fresh.length}`, '#ffd23f', 14); Sound.play('buy'); }
+    const fresh = [key === 'sig' ? 'sig_' + curRider().id : key, T.fakie ? 'fakie' : null].filter((k) => k && !Save.d.tricks[k]);
+    if (fresh.length) { fresh.forEach((k) => (Save.d.tricks[k] = true)); Save.save(); S.coins += 50 * fresh.length; $('#coinN').textContent = S.coins; popup(p.x - 6, p.h + 112, `NEW ${fresh.includes('fakie') && fresh.length === 1 ? 'FAKIE TRICK' : key === 'sig' ? 'SIGNATURE' : 'TRICK'} +${50 * fresh.length}`, '#ffd23f', 14); Sound.play('buy'); }
   } else popup(p.x, p.h + 56, 'Sketchy ' + label, '#e3dcef', 13);
   S.score += pts;
 }
@@ -2713,7 +2992,7 @@ function tick(dt) {
   if (S.mode === 'title') {
     S.botT -= dt;
     if (S.botT <= 0 && p.gid !== -1) { CORE.tap(p); if (Math.random() < 0.3) startTrick(Math.random() < 0.5 ? 'shove' : 'kickflip'); S.botT = 1.4 + Math.random() * 1.6; S.botFlip = Math.random() < 0.75; }
-    if (S.botFlip && p.gid === -1 && p.vy < 120 && p.canDouble) { CORE.tap(p); S.trick = null; S.spinHold = Math.random() < 0.4 ? 'bot' : null; startTrick(Object.values(GESTURE)[(Math.random() * 6) | 0]); S.botFlip = false; }
+    if (S.botFlip && p.gid === -1 && p.vy < 120 && p.canDouble) { CORE.tap(p); S.trick = null; S.spinHold = Math.random() < 0.4 ? 'bot' : null; startTrick(Object.values(GESTURE)[(Math.random() * 8) | 0]); S.botFlip = false; }
   }
   // tutorial hints
   if (S.mode === 'play' && !L.endless) {
@@ -2944,6 +3223,7 @@ const UI = {
     $('#rName').textContent = R.name; $('#rArch').textContent = R.archetype.label; $('#rBlurb').textContent = R.archetype.blurb;
     $('#rStats').innerHTML = STAT_KEYS.map(([k, n]) => `<div class="rstat"><span>${n}</span><span class="pips">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= R.stats[k] ? 'on' : ''}"></i>`).join('')}</span></div>`).join('');
     $('#rPerkN').textContent = R.perk.name; $('#rPerkT').textContent = R.perk.text; $('#rDeck').textContent = R.deckStyle.name;
+    $('#rSigN').textContent = R.signature.name; $('#rSigT').textContent = R.signature.text;
     const has = Save.d.riders.includes(id), on = Save.d.rider === id;
     $('#rAct').innerHTML = on ? '<button class="btn g" disabled style="opacity:1;filter:none">Equipped</button>' : has ? `<button class="btn" data-eq="${id}">Equip</button>` : `<button class="btn y" data-buy="${id}"><svg><use href="#i-coin"/></svg>${R.price.toLocaleString()}</button>`;
     const dc = $('#rdeckcv').getContext('2d'), DB = boardFor(R, 'classic'); dc.setTransform(1, 0, 0, 1, 0, 0); dc.clearRect(0, 0, 200, 64);
@@ -2997,10 +3277,11 @@ const UI = {
     Native.levelEnded(i + 1);
   },
   tricks() {
+    const R = curRider();
     $('#tkList').innerHTML = MOVES.map((m) => {
-      const t = TRICKS[m.key], got = m.key === 's180' ? Save.d.tricks.s180 && Save.d.tricks.s360 : Save.d.tricks[m.key];
-      const sub = m.sub ? `${m.sub}` : `${t.pts} pts`;
-      return `<div class="tk"><span class="ges ${m.g}"><svg><use href="#i-arr"/></svg></span><span class="tn"><b>${m.name || t.name}</b><small>${sub}${got ? '<svg class="ok"><use href="#i-check"/></svg>' : ''}</small></span></div>`;
+      const t = TRICKS[m.key], sig = m.key === 'sig', got = m.key === 's180' ? Save.d.tricks.s180 && Save.d.tricks.s360 : Save.d.tricks[sig ? 'sig_' + R.id : m.key];
+      const sub = m.sub ? `${m.sub}` : sig ? `Signature · ${t.pts} pts` : `${t.pts} pts`;
+      return `<div class="tk${sig ? ' sig' : ''}"><span class="ges ${m.g}"><svg><use href="#i-arr"/></svg></span><span class="tn"><b>${sig ? R.signature.name : m.name || t.name}</b><small>${sub}${got ? '<svg class="ok"><use href="#i-check"/></svg>' : ''}</small></span></div>`;
     }).join('');
     openModal('#mTricks');
   },
@@ -3014,7 +3295,7 @@ const UI = {
 };
 
 function bind(sel, fn) { const e = $(sel); if (e) e.addEventListener('click', (ev) => { Sound.ensure(); Sound.play('click'); fn(ev); }); }
-// one frame of the rider sheet's demo: idle → push → air → trick → land → grind → bail, 1.5 s each
+// one frame of the rider sheet's demo: idle → push → air → signature trick → land → grind → bail, 1.5 s each
 const DEMO = ['idle', 'push', 'air', 'trick', 'land', 'grind', 'bail'];
 function sheetFrame(g, R, t, sc) {
   const A = R.animations, k = Math.floor(t / 1.5) % DEMO.length, u = (t % 1.5) / 1.5, st = DEMO[k], B = boardFor(R, 'classic'), gx = 250 - ((riderBox(R).left + riderBox(R).right) / 2) * sc, gy = 284;
@@ -3022,8 +3303,8 @@ function sheetFrame(g, R, t, sc) {
   let P = { crouch: 0.15, rot: 0, flip: 0, arm: 0.2, lean: 0, push: 0, feetUp: 0, state: 'cruise', speed: 1 }, lift = 0;
   if (st === 'idle') P = { ...P, state: 'idle', crouch: 0.1 };
   else if (st === 'push') { if (A.cruise.pushEvery > 0) { const q = (u * 1.5) / 0.75; if (q < 1) P = { ...P, push: q, crouch: 0.32, lean: 1.5 }; } }
-  else if (st === 'air' || st === 'trick') { lift = Math.sin(u * Math.PI) * 46; P = { ...P, state: st, arm: A.air.arms, crouch: A.air.tuck };
-    if (st === 'trick') { P.flip = u * TAU; P.feetUp = 7 * Math.sin(u * Math.PI); P.crouch = 0.55; P.tu = u; } }
+  else if (st === 'air' || st === 'trick') { lift = Math.sin(u * Math.PI) * (st === 'trick' ? 24 : 46); P = { ...P, state: st, arm: A.air.arms, crouch: A.air.tuck };
+    if (st === 'trick') { const v = clamp((u - 0.12) / 0.76, 0, 1), G = SIG[R.id]; if (v > 0 && v < 1) { P.sig = R.id; P.tu = v; P.crouch = 0.5; P.feetUp = 5 * Math.sin(v * Math.PI); if (G && G.pose) G.pose(P, v); } } }
   else if (st === 'land') { const l = Math.max(0, 1 - u / 0.35); P = { ...P, state: l > 0 ? 'land' : 'cruise', land: l, crouch: 0.15 + 0.6 * l }; }
   else if (st === 'grind') { P = { ...P, state: 'grind', crouch: 0.35, arm: 0.95, rot: 0.05, lean: -2 + Math.sin(t * 5) * 1.6 * A.grind.balance };
     g.fillStyle = '#e9e2d6'; g.strokeStyle = OUT; g.lineWidth = 3; g.fillRect(40, gy - 3, 440, 7); g.strokeRect(40, gy - 3, 440, 7); for (const x of [90, 250, 410]) { g.fillRect(x - 3, gy + 4, 6, 30); g.strokeRect(x - 3, gy + 4, 6, 30); } lift = 4; }
@@ -3034,7 +3315,7 @@ function sheetFrame(g, R, t, sc) {
     if (A.bail.drop) { g.save(); g.translate(30 + u * 140, -150 * sc / 2.6 + u * 120 - Math.sin(u * Math.PI) * 60); g.rotate(u * 9); g.scale(sc, sc); drawProp(g, A.bail.drop, R); g.restore(); }
     g.translate(x, -h); g.scale(sc, sc); g.translate(0, -26); g.rotate(r); g.translate(0, 22);
     drawSkater(g, R, B, { crouch: 0.6, rot: 0, flip: 0, arm: 1, lean: 0, push: 0, feetUp: 4, state: 'bail' }, true);
-  } else { g.scale(sc, sc); drawSkater(g, R, B, P); }
+  } else { const k = st === 'trick' ? 1 - 0.3 * Math.sin(u * Math.PI) : 1; g.scale(sc * k, sc * k); drawSkater(g, R, B, P); } // shrinks a little so big signature moves stay in frame
   g.restore();
 }
 function pause() { if (S.mode !== 'play' && S.mode !== 'ready') return; S.paused = S.mode; S.mode = 'paused'; Sound.ride(false, false); syncSwitches(); openModal('#mPause'); }
@@ -3109,8 +3390,8 @@ function wire() {
   ['touchend', 'click', 'keydown'].forEach((ev) => window.addEventListener(ev, () => Sound.ensure(), { passive: true }));
   window.addEventListener('keyup', () => releaseHold('k'));
   window.addEventListener('keydown', (e) => {
-    // desktop testing: Space = tap, ↑/W = nollie, ←/→ = spins (hold for 360), E/C/Z/Q = up-right/down-right/down-left/up-left
-    const keys = { ArrowUp: 'up', KeyW: 'up', Numpad8: 'up', ArrowLeft: 'left', ArrowRight: 'right', KeyE: 'ur', KeyC: 'dr', KeyZ: 'dl', KeyQ: 'ul', Numpad9: 'ur', Numpad3: 'dr', Numpad1: 'dl', Numpad7: 'ul' };
+    // desktop testing: Space = tap, ↑/W = nollie, ↓/S = signature trick, ←/→ = spins (hold for 360), E/C/Z/Q = up-right/down-right/down-left/up-left
+    const keys = { ArrowUp: 'up', KeyW: 'up', Numpad8: 'up', ArrowDown: 'down', KeyS: 'down', Numpad2: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyE: 'ur', KeyC: 'dr', KeyZ: 'dl', KeyQ: 'ul', Numpad9: 'ur', Numpad3: 'dr', Numpad1: 'dl', Numpad7: 'ul' };
     if ((e.code === 'Space' || keys[e.code]) && !e.repeat && (S.mode === 'play' || S.mode === 'ready')) { e.preventDefault(); if (keys[e.code]) onSwipe(keys[e.code], true); else onTap(); }
     if (e.code === 'Escape' || e.code === 'KeyP') { if (S.mode === 'paused') { hideModals(); S.mode = S.paused; } else pause(); }
   });
@@ -3127,7 +3408,7 @@ function boot() {
   $$('.verN').forEach((e) => (e.textContent = 'v' + CONFIG.version));
   requestAnimationFrame(frame);
   Native.init();
-  window.__OR = { S, CORE, startLevel, startEndless, UI, Save, V, onTap, onSwipe, releaseHold, classify, TRICKS, drawSkater, drawBoard, BOARDS, RIDERS, ROSTER, boardFor, modsFor, HALO, FX, CLOCK, drawProp, handle, endTrick, startTrick, rideScale, pose };
+  window.__OR = { SIG, riderBox, sheetFrame, S, CORE, startLevel, startEndless, UI, Save, V, onTap, onSwipe, releaseHold, classify, TRICKS, drawSkater, drawBoard, BOARDS, RIDERS, ROSTER, boardFor, modsFor, HALO, FX, CLOCK, drawProp, handle, endTrick, startTrick, rideScale, pose };
 }
 boot();
 })();
